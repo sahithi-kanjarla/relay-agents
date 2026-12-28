@@ -22,6 +22,7 @@
     <nav aria-label="Pages">
       <button data-page="run">Run</button><button data-page="attacks">Attacks</button><button data-page="agents">Agents</button><button data-page="past">Past runs</button>
     </nav>
+    <button id="showtour">Show tour</button>
     <div id="controls" hidden>
       <button id="changed">Something changed?</button><button id="pause">Pause</button><button id="speed">Go faster</button><button id="stop" class="red">Stop everyone</button><button id="again">New request</button>
     </div>
@@ -39,6 +40,7 @@
       <textarea id="text" rows="2" maxlength="300" aria-label="Your request"></textarea>
       <div id="understood" aria-live="polite"></div>
       <button class="big">Start the agents</button>
+      <p id="online" hidden>Your own requests use backup rules, not live AI.</p>
       <label class="live"><input type="checkbox" id="live"> Use live AI</label>
     </form>
     <div id="examples"><h2>Or watch an example</h2></div>

@@ -238,3 +238,39 @@ def test_serve_says_so_when_another_window_is_still_running(monkeypatch):
         monkeypatch.setattr("sys.argv", ["relay", "serve", "--port", str(port)])
         with pytest.raises(SystemExit, match="already in use"):
             main()
+
+
+def test_online_visitors_have_their_own_runs_and_past_runs():
+    async def main():
+        app = create_app("a-key", "", seconds_per_tick=0.001, online=True)
+
+        def visitor():
+            transport = httpx.ASGITransport(app=app)
+            return httpx.AsyncClient(transport=transport, base_url="https://t")
+
+        async with visitor() as one, visitor() as two:
+            state = (await one.get("/api/state")).json()
+            assert state["online"] and not state["has_key"]  # live AI is off
+            await one.post("/api/start", json={"mode": "small", "request": "one's words"})
+            await job_when(one, lambda job: job["question"])
+            theirs = (await two.get("/api/state")).json()["job"]
+            assert theirs["phase"] == "ready" and theirs["request"] == ""
+            await two.post("/api/stop", json={})
+            await two.post("/api/reset", json={})
+            job = (await one.get("/api/state")).json()["job"]
+            assert job["question"] and not job["everyone_stopped"]
+            while job["phase"] != "finished":
+                if job["question"]:
+                    await one.post("/api/deal", json={"approved": True})
+                    await asyncio.sleep(0.01)
+                job = await job_when(
+                    one, lambda job: job["question"] or job["phase"] == "finished"
+                )
+            for _ in range(100):  # it is saved just after the job finishes
+                if (await one.get("/api/history")).json():
+                    break
+                await asyncio.sleep(0.01)
+            assert len((await one.get("/api/history")).json()) == 1
+            assert (await two.get("/api/history")).json() == []
+
+    asyncio.run(asyncio.wait_for(main(), timeout=20))

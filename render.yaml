@@ -1,0 +1,11 @@
+# Settings for hosting Relay on Render's free plan. No keys are needed here.
+services:
+  - type: web
+    name: relay-agents
+    runtime: python
+    plan: free
+    region: singapore
+    branch: online
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m relay serve --online
+    healthCheckPath: /api/version

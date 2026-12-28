@@ -80,6 +80,7 @@ def main() -> None:
     attack.add_argument("--steps", action="store_true", help="show every step too")
     serve = commands.add_parser("serve", help="open the dashboard in a browser")
     serve.add_argument("--port", type=int, default=8000)
+    serve.add_argument("--online", action="store_true", help="for a hosting service")
     args = parser.parse_args()
     sys.stdout.reconfigure(errors="replace")  # never crash on an unusual letter
     if args.command == "attack":
@@ -89,6 +90,10 @@ def main() -> None:
     sys.stdout.reconfigure(errors="replace")  # AI text can hold unusual characters
     model = os.getenv("GROQ_MODEL", DEFAULT_MODEL)
     key = os.getenv("GROQ_API_KEY", "").strip()
+    if args.command == "serve" and args.online:
+        port = int(os.getenv("PORT", args.port))  # the hosting service picks the port
+        uvicorn.run(create_app("", model, online=True), host="0.0.0.0", port=port)
+        return
     if args.command == "serve":
         if _in_use(args.port):
             sys.exit(

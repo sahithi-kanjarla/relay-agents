@@ -6,7 +6,7 @@ import { blockHtml, chartHtml, drawChart, endHtml, loopsHtml, summaryHtml, trust
 import { ATTACKS, agentsHtml, attacksHtml, pastHtml } from "./pages.js";
 import { questionHtml, thinkingHtml } from "./panel.js";
 import { TRAVEL, placeAgents, showCaption, showStage } from "./stage.js";
-import { endTour, startTour } from "./tour.js";
+import { endTour, seenTour, startTour } from "./tour.js";
 import { ABOUT, capital, friendlyTimes, list, safe, say, short } from "./words.js";
 
 const $ = (selector) => document.querySelector(selector);
@@ -31,6 +31,7 @@ let part = null; // the part of the loop that is lit
 let moving = false; // the message of this beat is on its way
 let panelShown = ""; // what the right side holds, so it changes only when it must
 let drawer = false; // the inputs are open on top of a run, which waits
+let online = false; // on the internet, where every visitor has their own agents
 let folded = false; // the inputs are closed on the home page
 let chosen = ""; // the agent whose description stays on the home page
 let mode = "ready"; // ready, run, attack or end
@@ -51,7 +52,7 @@ async function ask(path, body) {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
   };
   const reply = await fetch(`/api/${path}`, options).catch(() => {
-    toast("The Relay server is not running. Start it again, then reload this page.");
+    toast(online ? "Relay can't be reached. Wait a minute, then reload this page." : "The Relay server is not running. Start it again, then reload this page.");
     throw new Told();
   });
   if (reply.ok) return reply.json();
@@ -119,6 +120,10 @@ async function play() {
       if (!held() && !job.question) await ask("seen", { number: job.number, steps: job.steps.length });
       const state = await ask("state");
       if (!current()) return;
+      if (state.job.phase === "ready") { // the server started again, so this run is gone
+        await showReady();
+        return toast("This run ended because the page was left for too long. Please start it again.");
+      }
       job = state.job;
       beats = beatsFrom(job);
       if (at === beats.length - 1) draw();
@@ -382,6 +387,7 @@ const presses = {
     openInputs(true);
     draw();
   },
+  showtour: () => { openInputs(true); startTour(); },
   inputs: () => openInputs(true),
   close: () => openInputs(false),
   again: showReady,
@@ -490,7 +496,10 @@ telling(async () => {
   $("#examples").innerHTML += EXAMPLES.map(({ title, about }, i) => `<button data-example="${i}"><b>${title}</b><span>${about}</span></button>`).join("");
   $("#text").value = EXAMPLES[0].request;
   const state = await ask("state");
+  online = state.online;
   $("#live").disabled = !state.has_key;
+  $(".live").hidden = online;
+  $("#online").hidden = !online;
   await read();
   // A reload in the middle of a run goes back to where the agents are.
   if (state.job.request && !["ready", "finished"].includes(state.job.phase)) {
@@ -498,6 +507,6 @@ telling(async () => {
     at = beats.length - 2;
   } else {
     await showReady();
-    startTour();
+    if (!seenTour()) startTour();
   }
 });

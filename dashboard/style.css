@@ -27,6 +27,8 @@ header h1 { display: flex; align-items: center; gap: 9px; font-size: 19px; }
 nav { display: flex; align-self: stretch; gap: 4px; }
 nav button, .tabs button[data-view] { border: 0; border-radius: 0; background: none; padding: 0 12px; color: var(--mid); box-shadow: none; }
 nav button.on, .tabs button.on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -3px var(--ink); }
+#showtour { display: none; margin-left: auto; } .home #showtour { display: block; }
+#online { color: var(--mid); font-size: 14px; }
 #controls { margin-left: auto; display: flex; gap: 8px; }
 #controls button { min-height: 36px; font-size: 15px; padding: 0 12px; }
 #old { position: fixed; inset: 0; z-index: 20; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; background: var(--ground); }

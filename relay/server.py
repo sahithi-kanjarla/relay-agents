@@ -3,9 +3,9 @@
 import asyncio
 from datetime import datetime
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -24,6 +24,7 @@ from relay.rules import Deal
 from relay.run import Job
 from relay.services import Relay
 from relay.store import Step, Store
+from relay.visitors import Visitors
 from relay.world import START, minutes
 
 PAGE = Path(__file__).parent.parent / "dashboard"
@@ -95,6 +96,11 @@ class Session:
         self.trust_before = {name: relay.trust.score(name) for name in self.job.agents}
         _save_trust_changes(relay)
 
+    def close(self) -> None:
+        """Stop the job, because its visitor has left."""
+        if self._running:
+            self._running.cancel()
+
     def start(self, order: "Start") -> None:
         needs = {need.shelter: (need.kits, need.by) for need in order.needs} or None
         self.follow, self.request = order.follow, order.request
@@ -130,7 +136,7 @@ class Session:
 
     async def _wait_for_page(self) -> None:
         """The agents go on only when the person has seen what they did so far."""
-        while self.seen < len(self.job.relay.store.steps()):
+        while self.seen < self.job.relay.store.count():
             await asyncio.sleep(LOOK_AGAIN)
 
     # Questions for a person. The job waits until the page sends an answer.
@@ -227,7 +233,7 @@ class Start(BaseModel):
     follow: bool = False  # wait until the page has shown each round
 
 
-class Request(BaseModel):
+class TypedRequest(BaseModel):
     text: str = Field(min_length=3, max_length=300)
     live: bool = False
 
@@ -270,9 +276,19 @@ def create_app(
     model: str,
     seconds_per_tick: float = SECONDS_PER_TICK,
     db: str = "dashboard.db",  # not relay.db, so a terminal run can't wipe it
+    online: bool = False,  # everyone gets their own run, kept in memory, without live AI
 ) -> FastAPI:
     app = FastAPI(title="Relay")
-    session = Session(api_key, model, seconds_per_tick, db)
+    if online:
+        api_key, db = "", ":memory:"
+        visitors = Visitors(lambda: Session("", model, seconds_per_tick, db))
+    else:
+        only = Session(api_key, model, seconds_per_tick, db)
+
+    async def find_session(request: Request, response: Response) -> Session:
+        return visitors.session(request, response) if online else only
+
+    Mine = Annotated[Session, Depends(find_session)]
     started_with = _code_now()
 
     @app.middleware("http")
@@ -292,76 +308,76 @@ def create_app(
         return FileResponse(PAGE / "index.html")
 
     @app.get("/api/state")
-    async def state():
-        return session.state()
+    async def state(session: Mine):
+        return {**session.state(), "online": online}
 
     @app.post("/api/start")
-    async def start(order: Start):
+    async def start(order: Start, session: Mine):
         session.start(order)
 
     @app.post("/api/understand")
-    async def understand(request: Request):
+    async def understand(request: TypedRequest):
         """Read a typed request, so the person can check it before it starts."""
         brain = Brain(api_key if request.live else "", None, model)
         decision = await read_request(request.text, brain)
         return _understood(decision.details, decision.source)
 
     @app.post("/api/seen")
-    async def seen(seen: Seen):
+    async def seen(seen: Seen, session: Mine):
         if seen.number == session.job_number:
             session.seen = max(session.seen, seen.steps)
 
     @app.get("/api/history")
-    async def history():
+    async def history(session: Mine):
         return session.history.all()
 
     @app.get("/api/history/{id}")
-    async def old_run(id: int):
+    async def old_run(id: int, session: Mine):
         job = session.history.find(id)
         if job is None:
             raise HTTPException(404, "That run is no longer saved.")
         return job
 
     @app.get("/api/agents")
-    async def agents():
+    async def agents(session: Mine):
         """Everyone in the town, and how recent runs changed their trust."""
         return {"agents": _whole_town(), "runs": _score_changes(session.history)}
 
     @app.post("/api/agents")
-    async def add_agent(new: NewAgent):
+    async def add_agent(new: NewAgent, session: Mine):
         session.add_agent(new)
 
     @app.post("/api/reset")
-    async def reset():
+    async def reset(session: Mine):
         session.added.clear()
         session.prepare(mode="small")
 
     @app.post("/api/deal")
-    async def answer_deal(answer: DealAnswer):
+    async def answer_deal(answer: DealAnswer, session: Mine):
         no = answer.reason.strip() or "no reason given"
         session.answer("deal", "" if answer.approved else no)
 
     @app.post("/api/dispute")
-    async def answer_dispute(answer: DisputeAnswer):
+    async def answer_dispute(answer: DisputeAnswer, session: Mine):
         session.answer("dispute", answer.responsible)
 
     @app.post("/api/stop")
-    async def stop(who: Who):
+    async def stop(who: Who, session: Mine):
         _known(session, who).relay.control.stop(who.agent)
 
     @app.post("/api/resume")
-    async def resume(who: Who):
+    async def resume(who: Who, session: Mine):
         _known(session, who).relay.control.resume(who.agent)
 
     @app.post("/api/surprise")
-    async def surprise(choice: Surprise):
+    async def surprise(choice: Surprise, session: Mine):
         if choice.kind not in ("flood", "backout"):
             raise HTTPException(422, "Unknown surprise.")
         if not session.current_job().add_surprise(choice.kind):
             raise HTTPException(409, "Too late: the truck has already left.")
 
     @app.post("/api/report")
-    async def report(report: Report):
+    async def report(report: Report, session: Mine):
         if not session.current_job().add_report(report.text):
             raise HTTPException(409, "Typed surprises work while hard mode is running.")
 

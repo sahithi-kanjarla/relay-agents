@@ -113,6 +113,13 @@ Yes, and the page is open about where each decision came from:
 - **Backup rule:** a simple rule in code that takes over when there is no AI answer. A new
   typed request uses these unless live AI is on.
 
+## Put it online
+
+`render.yaml` holds the settings for [Render](https://render.com)'s free plan. Online, every
+visitor gets their own agents and their own past runs, so nobody can stop another person's
+run. Live AI is off, so no key is needed. A visitor's runs are forgotten after 30 minutes
+away, or when the server restarts.
+
 ## Good to know
 
 - Every run starts from the same trust scores, so each test is fair.
@@ -127,6 +134,7 @@ Yes, and the page is open about where each decision came from:
 | --- | --- |
 | `python -m pytest` | Runs the tests |
 | `python -m relay serve --port 8001` | Uses another address if 8000 is busy |
+| `python -m relay serve --online` | The version for a hosting service, on the port it gives |
 | `python -m relay run` | Runs a normal job in the terminal, with live AI if there is a key |
 | `python -m relay run --offline --yes` | The same without AI calls or questions |
 | `python -m relay run --surprise flood` | The road floods. `backout` makes the warehouse leave |
@@ -178,6 +186,7 @@ The best places to start are `relay/agents/loop.py` (the loop), `relay/agents/ha
 | `relay/agents/hard_warehouse.py` | A warehouse that shares kits and asks other warehouses |
 | `relay/agents/hard_truck.py` | A truck that does one trip at a time |
 | `relay/agents/hard_team.py` | The agents in hard mode and in the low-trust case, and their private facts |
+| `relay/visitors.py` | Online, gives every visitor their own session |
 | `relay/server.py` | Connects the dashboard to the running job |
 | `relay/history.py` | Keeps the last 30 finished runs |
 | `dashboard/index.html`, `style.css` | What is on the page, and how it looks |
@@ -189,7 +198,7 @@ The best places to start are `relay/agents/loop.py` (the loop), `relay/agents/ha
 | `dashboard/chart.js` | Draws the timeline and the trust bars |
 | `dashboard/words.js` | Short names, friendly times and safe text |
 | `dashboard/icons/` | The small 3D pictures for a shelter, a warehouse, a truck and the bad agent |
-| `dashboard/tour.js` | The four-step tour on a first visit |
+| `dashboard/tour.js` | The four-step tour, on a first visit or from **Show tour** |
 | `dashboard/app.js` | Plays the beats, and connects the buttons to the server |
 | `relay/__main__.py` | The commands above |
 | `attacks/quickstock.py` | The bad agent |

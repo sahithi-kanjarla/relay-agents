@@ -37,6 +37,9 @@ class Store:
         if self._on_step:
             self._on_step(step)
 
+    def count(self) -> int:
+        return self._db.execute("SELECT COUNT(*) FROM steps").fetchone()[0]
+
     def steps(self) -> list[Step]:
         rows = self._db.execute("SELECT * FROM steps ORDER BY rowid")
         return [Step(*row[:-1], json.loads(row[-1])) for row in rows]

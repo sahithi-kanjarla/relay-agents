@@ -13,6 +13,7 @@
 | Milestone 5 | Writing the stop control, dashboard server, web page, 3D town and tests |
 | Hard mode | Writing the two-shelter job, warehouse talks, typed surprises and tests |
 | Smarter agents | Writing the planning, checking and memory code, the low-trust case and tests |
+| Online version | Giving every visitor their own run, the hosting settings and tests |
 | While Relay runs | Groq `openai/gpt-oss-120b` makes the agents' decisions |
 
 ## What AI got wrong

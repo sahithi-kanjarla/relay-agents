@@ -1,4 +1,4 @@
-// A short tour for a first visit. It points at one part of the home page at a time.
+// A short tour, for a first visit or when a person asks for it. It points at one part of the home page at a time.
 
 const STEPS = [
   { on: "#nodes", title: "Everyone here is an AI agent", text: "In a flood, shelters, warehouses and truck companies must help each other. Each one is its own agent, with its own owner and its own goal." },
@@ -21,13 +21,16 @@ function show() {
     <div><button type="button" data-tour="skip">Skip</button><button type="button" class="big" data-tour="next">${at === STEPS.length - 1 ? "Done" : "Next"}</button></div>`;
 }
 
+$("#tour").addEventListener("click", ({ target }) => {
+  if (!target.dataset.tour) return;
+  at = target.dataset.tour === "next" ? at + 1 : STEPS.length;
+  show();
+});
+
+export const seenTour = () => Boolean(localStorage.getItem(SEEN));
+
 export function startTour() {
-  if (localStorage.getItem(SEEN)) return;
-  $("#tour").addEventListener("click", ({ target }) => {
-    if (!target.dataset.tour) return;
-    at = target.dataset.tour === "next" ? at + 1 : STEPS.length;
-    show();
-  });
+  at = 0;
   show();
 }
 

@@ -1,0 +1,8 @@
+# Secrets
+.env
+
+# Made when the project runs
+*.db
+__pycache__/
+.pytest_cache/
+.venv/

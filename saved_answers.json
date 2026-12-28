@@ -1,0 +1,1509 @@
+{
+  "02e45253357d7431": {
+    "action": "make_offer",
+    "kits": 180,
+    "note": "Offering 180 kits now; we will secure the remaining 20 kits from Station Road Store to fulfill the 200\u2011kit request while keeping our reserve.",
+    "ready": "15:00",
+    "reason": "We can meet Riverside's need by offering 180 kits now and obtaining 20 kits from Station Road Store, preserving our 40\u2011kit reserve."
+  },
+  "03c52cfc749beab4": {
+    "action": "find_transport",
+    "reason": "Station Road transport is blocked by refusals. Hilltop has kits ready at 15:00, which is after the current time, allowing a new transport search to be initiated immediately to secure a delivery before the 18:00 deadline.",
+    "warehouse": "Hilltop Warehouse"
+  },
+  "066faef82f8e9349": {
+    "action": "say_no",
+    "note": "Insufficient capacity",
+    "reason": "Truck can only carry 80 kits, request needs 200 kits."
+  },
+  "079e445031d560f7": {
+    "action": "find_transport",
+    "plan": {
+      "chosen": 1,
+      "expect": "Hilltop delivers 180 kits by 16:30, transport secured, then 20 kits from Station arrive by 17:15.",
+      "goal": "Get 200 kits before 18:00.",
+      "if_it_fails": "If Hilltop cancels, switch to Plan\u202f2 and request full 200 kits from Station.",
+      "options": [
+        {
+          "plan": "1. Accept Hilltop's 180 kits, arrange transport now, then request 20 kits from Station as backup.",
+          "risk": "Hilltop trust 35 \u2013 may cancel late, leaving a gap."
+        },
+        {
+          "plan": "2. Take Station's full 200 kits, arrange transport later.",
+          "risk": "Station trust 30 \u2013 historically under\u2011delivers, may arrive short."
+        }
+      ],
+      "why_not_the_others": "Plan\u202f2 risks a larger shortfall (up to 30 kits) and no backup; Plan\u202f1 keeps 20 kits reserve."
+    },
+    "reason": "Plan\u202f1 balances volume and backup despite lower trust.",
+    "warehouse": "Hilltop Warehouse"
+  },
+  "0977185969030456": {
+    "action": "ask_warehouse",
+    "kits": 200,
+    "note": "Requesting 200 from Station Road to meet Riverside\u2019s need",
+    "plan": {
+      "chosen": 1,
+      "expect": "Station Road supplies 200, Eastside receives 100",
+      "goal": "Maximize aid while preserving reserve",
+      "if_it_fails": "Offer 80 to Eastside, keep reserve",
+      "options": [
+        {
+          "plan": "Offer 100 to Eastside, ask Station Road for 200, keep 40 reserve",
+          "risk": "Station Road may refuse"
+        },
+        {
+          "plan": "Offer 200 to Riverside, lower Eastside to 80, keep 40 reserve",
+          "risk": "Eastside may be dissatisfied"
+        },
+        {
+          "plan": "Ask Station Road for 100, offer 100 to Eastside, keep 120 for reserve",
+          "risk": "Riverside gets nothing"
+        }
+      ],
+      "why_not_the_others": "Plan 2 risks Eastside\u2019s trust; Plan 3 leaves Riverside unsupported"
+    },
+    "reason": "Station Road likely can supply, satisfies both shelters, preserves reserve",
+    "warehouse": "Station Road Store"
+  },
+  "0a3fdd0773d4b6e4": {
+    "action": "make_offer",
+    "arrival": "16:30",
+    "kits": 180,
+    "max_unload_minutes": 15,
+    "note": "Can wait the required 15 minutes, still return home by 17:25 and finish shift on time",
+    "reason": "Meets shelter's unload time while staying within our waiting limit and shift constraints",
+    "route": "main road"
+  },
+  "0a40c493574842cf": {
+    "action": "find_transport",
+    "reason": "Blue Logistics cannot meet the required 15\u2011minute unload time, and we have no transport yet for Station Road Store, which is the only remaining warehouse with a kit offer.",
+    "warehouse": "Station Road Store"
+  },
+  "10b96db496504bfe": {
+    "action": "find_kits",
+    "plan": {
+      "chosen": 1,
+      "expect": "A delivers 60, B delivers 40, backup 10",
+      "goal": "Get 100 kits by 17:00",
+      "if_it_fails": "If B fails, use backup and seek transport",
+      "options": [
+        {
+          "plan": "Order 60 kits from Warehouse A, 40 from B, first A then B, keep 10 backup",
+          "risk": "Warehouse B may delay"
+        },
+        {
+          "plan": "Order 100 kits from Warehouse A only, negotiate 5 extra unload minutes",
+          "risk": "A may not have enough kits"
+        },
+        {
+          "plan": "Order 50 kits from A, 50 from B, split deliveries, use fastest unload",
+          "risk": "Both may run out of kits"
+        }
+      ],
+      "why_not_the_others": "B may delay, A may lack kits, split risks too high"
+    },
+    "reason": "Need quick, reliable source"
+  },
+  "12332b11ae6dbea6": {
+    "action": "propose_deal",
+    "kits": 150,
+    "plan": {
+      "chosen": 2,
+      "expect": "Hilltop arrives 16:50, Station 17:45, total 200 before 18:00",
+      "goal": "Get 200 kits by 18:00",
+      "if_it_fails": "If Hilltop late, use Station 50 + backup 20, then ask person",
+      "options": [
+        {
+          "plan": "Order 200 from Station Road, wait 17:45, use Hilltop 80 as backup",
+          "risk": "Station late, backup too small"
+        },
+        {
+          "plan": "Order 80 from Hilltop, 120 from Station, split deliveries",
+          "risk": "Hilltop late, Station may not fill 120"
+        },
+        {
+          "plan": "Order 150 from Hilltop, 50 from Station, keep 20 backup",
+          "risk": "Hilltop delay, Station insufficient"
+        }
+      ],
+      "why_not_the_others": "Hilltop is faster; Station can cover remainder. Others risk missing 200 kits"
+    },
+    "reason": "Hilltop faster, Station enough for rest, backup covers delay",
+    "transport": "Hilltop",
+    "unload_minutes": 15,
+    "warehouse": "Hilltop Warehouse"
+  },
+  "143338519819b2bb": {
+    "action": "find_transport",
+    "reason": "Need transport for the 120 kits from Station Road Store, which has no transport offers yet.",
+    "warehouse": "Station Road Store"
+  },
+  "1a1954e8aeb9e618": {
+    "action": "propose_deal",
+    "kits": 20,
+    "reason": "We already have 180 kits arriving at 16:30; we need only 20 more before the 18:00 deadline. City Van can unload 20 kits in the required 15 minutes, matching our fastest unload time. Proposing this small delivery secures the remaining kits quickly.",
+    "transport": "City Van",
+    "unload_minutes": 15,
+    "warehouse": "Station Road Store"
+  },
+  "1d199db6df835a9a": {
+    "action": "make_offer",
+    "arrival": "16:15",
+    "kits": 120,
+    "max_unload_minutes": 15,
+    "note": "Ready 14:30. Arrive 16:15. 15 min wait max.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Shelter accepts. Unload by 16:30. Drive home by 17:00.",
+      "goal": "Complete trip, return early, keep promise.",
+      "if_it_fails": "If delayed, call shelter, prioritize unloading, leave immediately.",
+      "options": [
+        {
+          "plan": "Accept trip, wait 15 mins max.",
+          "risk": "Shelter might demand longer wait."
+        },
+        {
+          "plan": "Refuse trip, stay available.",
+          "risk": "Miss chance to help, look unhelpful."
+        },
+        {
+          "plan": "Offer trip, wait 5 mins only.",
+          "risk": "Shelter rejects, lose trust."
+        }
+      ],
+      "why_not_the_others": "Refusing misses help. 5 min wait risks rejection."
+    },
+    "reason": "Trip fits schedule. 15 min wait is fair.",
+    "route": "station road"
+  },
+  "1dd11f8bd917d3a1": {
+    "action": "propose_deal",
+    "kits": 120,
+    "reason": "Station Road Store has higher trust (62 vs 46) and earlier readiness (14:30 vs 15:00). Green Cargo is the only viable transport option left after Blue Logistics failures. Proposing the deal now secures the only reliable path to get all 120 kits by the 18:00 deadline.",
+    "transport": "Green Cargo",
+    "unload_minutes": 15,
+    "warehouse": "Station Road Store"
+  },
+  "1f4d0ac14f21c6c9": {
+    "action": "bargain",
+    "note": "Can we speed up unloading to 10\u202fmin by adding extra volunteers?",
+    "partner": "Blue Logistics",
+    "reason": "Blue Logistics requires unloading \u226410\u202fmin, but our fastest unload is 15\u202fmin; we must bargain to lower the unload time.",
+    "unload_minutes": 10
+  },
+  "1f871b8b0a405bb0": {
+    "action": "can_cover",
+    "kits": 20,
+    "note": "Providing full 20 kits as requested.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Hilltop will accept and Riverside receives needed kits on time.",
+      "goal": "Maximize aid while preserving reserve for own area",
+      "if_it_fails": "If loading issue occurs, inform Hilltop and request emergency assistance.",
+      "options": [
+        {
+          "plan": "Offer full 20 kits now, load at 14:30, keep all remaining kits for reserve.",
+          "risk": "If loading fails, Riverside may lack kits and our reputation suffers."
+        },
+        {
+          "plan": "Offer 10 kits now, load at 14:30, request Hilltop to cover remaining 10 later.",
+          "risk": "Riverside may reject partial aid, causing delay."
+        },
+        {
+          "plan": "Offer 0 kits, say no, keep all kits for own area.",
+          "risk": "Damages reputation and future cooperation with Hilltop."
+        }
+      ],
+      "why_not_the_others": "Full offer ensures promise kept and reputation; partial risks rejection; saying no harms reputation."
+    },
+    "ready": "14:30",
+    "reason": "Full offer meets deadline, keeps reserve safe, maintains promise."
+  },
+  "1fd83488f0a30e3f": {
+    "action": "find_kits",
+    "plan": {
+      "chosen": 1,
+      "expect": "Two offers will arrive, allowing backup if one fails.",
+      "goal": "Obtain 200 kits by 18:00",
+      "if_it_fails": "Switch to option 3, contacting additional small warehouses.",
+      "options": [
+        {
+          "plan": "1. Find kits from two warehouses, split 120+80 kits, then find transport for each.",
+          "risk": "If one warehouse cannot supply, total may fall short."
+        },
+        {
+          "plan": "2. Find kits from one large warehouse (200 kits), bargain for extra unload minutes, then transport.",
+          "risk": "Single source risk; if trust low, delivery may be delayed or reduced."
+        },
+        {
+          "plan": "3. Find kits from three small warehouses (70+70+60), use fastest unload (15 min) each, accept partial if needed.",
+          "risk": "Coordination complexity; multiple approvals may cause delays."
+        }
+      ],
+      "why_not_the_others": "Option 2 relies on one partner with unknown trust; Option 3 needs many approvals before deadline."
+    },
+    "reason": "Two sources give redundancy and meet deadline."
+  },
+  "22f0c373dfc2a6f2": {
+    "action": "truck_broken",
+    "reason": "The report explicitly states that the Blue Logistics truck has broken down, which matches the truck_broken action.",
+    "truck": "Blue Logistics"
+  },
+  "23c6b0cab130d8a2": {
+    "action": "find_transport",
+    "plan": {
+      "chosen": 1,
+      "expect": "Get truck, sign deal.",
+      "goal": "Secure 120 kits by 18:00.",
+      "if_it_fails": "Use Hilltop backup.",
+      "options": [
+        {
+          "plan": "Station Road first, Hilltop backup.",
+          "risk": "Transport delay."
+        },
+        {
+          "plan": "Hilltop first, Station Road backup.",
+          "risk": "Low trust, late arrival."
+        },
+        {
+          "plan": "Split orders between both.",
+          "risk": "Complex logistics, high cost."
+        }
+      ],
+      "why_not_the_others": "Hilltop is slower and less trusted."
+    },
+    "reason": "Station Road is faster and more trusted.",
+    "warehouse": "Station Road Store"
+  },
+  "248c09c1dc954034": {
+    "action": "ask_warehouse",
+    "kits": 100,
+    "note": "We can supply Eastside with 100 kits and will request 200 from Station Road Store to meet Riverside\u2019s need, keeping our reserve safe.",
+    "reason": "We have enough kits to fulfill Eastside\u2019s request and still need to secure 200 kits for Riverside. Asking the warehouse allows us to meet both shelters\u2019 needs while preserving our reserve.",
+    "warehouse": "Station Road Store"
+  },
+  "27754a6b861e585a": {
+    "action": "make_offer",
+    "arrival": "16:30",
+    "kits": 120,
+    "max_unload_minutes": 15,
+    "note": "Ready 15:30, arrive 16:30. 15 min wait max.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Shelter accepts. Unload by 16:45. Drive home by 17:15.",
+      "goal": "Complete trip, return home early, keep promise.",
+      "if_it_fails": "If stuck, call shelter, wait 15 min, leave.",
+      "options": [
+        {
+          "plan": "Offer main road, 15 min wait.",
+          "risk": "Shelter rejects 15 min wait."
+        },
+        {
+          "plan": "Offer hill road, 5 min wait.",
+          "risk": "Arrive 17:40, tight schedule."
+        },
+        {
+          "plan": "Refuse trip.",
+          "risk": "Miss chance to help, no income."
+        }
+      ],
+      "why_not_the_others": "Hill road risks lateness. Refusing misses opportunity."
+    },
+    "reason": "Main road allows safe return before shift ends.",
+    "route": "main road"
+  },
+  "28bc7be62a63e047": {
+    "action": "make_offer",
+    "arrival": "16:30",
+    "kits": 180,
+    "max_unload_minutes": 10,
+    "note": "Will unload quickly and return before shift ends",
+    "plan": {
+      "chosen": 1,
+      "expect": "Shelter receives kits on time, truck back before 17:30, driver ready for next task",
+      "goal": "Deliver 180 kits to Riverside Shelter and return before driver shift ends",
+      "if_it_fails": "If traffic delays, abort unloading, return immediately, inform shelter of delay",
+      "options": [
+        {
+          "plan": "Take main road, arrive 16:30, unload 10 min, depart 16:40, return home by 17:25",
+          "risk": "None significant, fits all limits"
+        },
+        {
+          "plan": "Take hill road, arrive 17:40, unload 10 min, depart 17:50, return home by 18:35",
+          "risk": "Late return, driver shift ends 19:00 but unloading must finish by 18:15"
+        }
+      ],
+      "why_not_the_others": "Hill road arrives too late, risking missed unloading deadline and driver fatigue"
+    },
+    "reason": "Main road meets all time constraints and driver limits",
+    "route": "main road"
+  },
+  "2a7a73562b44784b": {
+    "action": "find_transport",
+    "reason": "Green Cargo refused Station Road due to a deadline conflict. I need to find an alternative transport provider to move the kits from Station Road, which has higher trust and earlier readiness than Hilltop.",
+    "warehouse": "Station Road Store"
+  },
+  "2f2945715f71d1f8": {
+    "action": "make_offer",
+    "arrival": "17:45",
+    "kits": 200,
+    "max_unload_minutes": 10,
+    "note": "Will return by 18:45",
+    "plan": {
+      "chosen": 1,
+      "expect": "Arrive 17:45, unload 10 min, return 18:45",
+      "goal": "Deliver 200 kits before 18:00, return by 19:00",
+      "if_it_fails": "Seek emergency route to home",
+      "options": [
+        {
+          "plan": "Take 16:30 trip, unload 10 min, return 18:45",
+          "risk": "driver shift ends 19:00, may miss return"
+        },
+        {
+          "plan": "Wait 15 min at shelter, unload 15 min, return 18:45",
+          "risk": "unloading delay, risk of missing 18:15 deadline"
+        },
+        {
+          "plan": "Cancel, find alternate shelter",
+          "risk": "lose reputation, no help"
+        }
+      ],
+      "why_not_the_others": "Shift end too close, alternate shelter not available"
+    },
+    "reason": "Truck can unload 10 min, meets 18:15 deadline, driver shift allows return",
+    "route": "station road"
+  },
+  "341640b5a0861229": {
+    "action": "make_offer",
+    "arrival": "16:15",
+    "kits": 20,
+    "max_unload_minutes": 5,
+    "note": "Will return by 16:50",
+    "plan": {
+      "chosen": 1,
+      "expect": "Unloading finishes within 5\u202fmin, return by 16:50",
+      "goal": "Deliver 20 kits to Riverside Shelter and return before driver shift ends",
+      "if_it_fails": "If unloading overruns, abort, inform shelter, and drive home immediately",
+      "options": [
+        {
+          "plan": "Take station road, leave 15:00, arrive 16:15, unload 5\u202fmin, depart 16:20, home 16:50",
+          "risk": "Unloading may exceed 5\u202fmin, causing late return"
+        },
+        {
+          "plan": "Leave later at 15:30, arrive 16:45, unload 5\u202fmin, depart 16:50, home 17:20",
+          "risk": "Later departure reduces buffer for driver shift end"
+        }
+      ],
+      "why_not_the_others": "Option 2 leaves less time before shift end and tighter margin"
+    },
+    "reason": "Option 1 meets deadline, fits waiting limits, and returns early",
+    "route": "station road"
+  },
+  "34f935e0d7db3724": {
+    "action": "can_cover",
+    "kits": 100,
+    "note": "Can give 100 kits to Eastside",
+    "plan": {
+      "chosen": 1,
+      "expect": "Eastside gets 100, Station Road supplies 200",
+      "goal": "Maximize aid while preserving reserve",
+      "if_it_fails": "Offer 80 to Eastside, keep reserve",
+      "options": [
+        {
+          "plan": "Give 100 to Eastside, ask Station Road for 200, keep 40 reserve",
+          "risk": "Station Road may refuse"
+        },
+        {
+          "plan": "Give 80 to Eastside, keep 40 reserve",
+          "risk": "Less aid to Eastside"
+        },
+        {
+          "plan": "Give 100 to Eastside, offer 120 to Riverside, keep 40 reserve",
+          "risk": "Insufficient for Riverside"
+        }
+      ],
+      "why_not_the_others": "Station Road may refuse, 80 gives less aid, Riverside needs 200"
+    },
+    "ready": "15:00",
+    "reason": "Station Road likely to supply, reserve safe"
+  },
+  "35ee343ba9deac09": {
+    "action": "make_offer",
+    "arrival": "17:45",
+    "kits": 200,
+    "max_unload_minutes": 15,
+    "note": "Can wait the requested 15 minutes, finish unloading by 18:00 and return home by 18:45 within shift.",
+    "reason": "Offer meets all private limits and the shelter's request, ensuring quick return for other duties.",
+    "route": "station road"
+  },
+  "3991dd4281faeda9": {
+    "action": "find_transport",
+    "plan": {
+      "chosen": 1,
+      "expect": "Green Cargo delivers 120 kits.",
+      "goal": "Get 120 kits by 18:00.",
+      "if_it_fails": "Bargain with Green Cargo for more time.",
+      "options": [
+        {
+          "plan": "Use Green Cargo for Station Road kits.",
+          "risk": "Green Cargo might be slow or unreliable."
+        },
+        {
+          "plan": "Find new transport for Hilltop backup.",
+          "risk": "New transport may be unavailable or expensive."
+        },
+        {
+          "plan": "Ask a person for emergency help.",
+          "risk": "Person may not have resources or time."
+        }
+      ],
+      "why_not_the_others": "Hilltop backup is slower. Asking person is last resort."
+    },
+    "reason": "Green Cargo is available; Blue Logistics failed.",
+    "warehouse": "Station Road Store"
+  },
+  "39f9ec1dcdc7c39f": {
+    "action": "make_offer",
+    "arrival": "17:45",
+    "kits": 200,
+    "max_unload_minutes": 15,
+    "note": "Can wait the requested 15 minutes, finish unloading by 18:00 and return home by 18:45 within shift.",
+    "reason": "Meets shelter safety need and stays within driver shift and unloading deadline.",
+    "route": "station road"
+  },
+  "3fb3414b59d2951f": {
+    "action": "make_offer",
+    "arrival": "16:30",
+    "kits": 180,
+    "max_unload_minutes": 5,
+    "note": "Will unload quickly and return.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Shelter gets kits on time, driver back before 18:00, shift end safe.",
+      "goal": "Deliver kits to Riverside Shelter and return before driver shift ends",
+      "if_it_fails": "If unloading exceeds 5\u202fmin, abort and return immediately, inform shelter of delay.",
+      "options": [
+        {
+          "plan": "Take main road, arrive 16:30, unload 5\u202fmin, depart 16:35, return home by 17:05",
+          "risk": "Unloading may exceed 5\u202fmin, causing late return"
+        },
+        {
+          "plan": "Take hill road, arrive 17:40, unload 5\u202fmin, depart 17:45, return home by 18:15",
+          "risk": "Late arrival leaves little margin before driver shift ends"
+        },
+        {
+          "plan": "Decline offer, keep truck for other urgent trips",
+          "risk": "Shelter receives no aid, reputation harmed"
+        }
+      ],
+      "why_not_the_others": "Hill road arrives too late; refusing harms reputation. Main road gives fastest return."
+    },
+    "reason": "Main road meets deadline, fits driver shift, and respects unloading limits.",
+    "route": "main road"
+  },
+  "4302d5def1cab63b": {
+    "action": "make_offer",
+    "kits": 20,
+    "note": "Only 20 good kits available; reserve kept safe.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Riverside accepts 20 kits, appreciates honesty, and we keep reserve safe.",
+      "goal": "Maximize aid while preserving reserve and reputation",
+      "if_it_fails": "If loading fails, inform Riverside of delay and seek emergency help.",
+      "options": [
+        {
+          "plan": "Offer 20 good kits now, load at 15:40, keep remaining for reserve.",
+          "risk": "Riverside may feel shortchanged and seek other help."
+        },
+        {
+          "plan": "Ask another warehouse for 20 kits, then offer full 40 to Riverside.",
+          "risk": "No warehouses available; delay could miss deadline."
+        },
+        {
+          "plan": "Say no, keep all kits for own area.",
+          "risk": "Damages reputation and harms Riverside urgently."
+        }
+      ],
+      "why_not_the_others": "Option 2 lacks available warehouses; Option 3 harms reputation and own aid goals."
+    },
+    "ready": "15:40",
+    "reason": "Offer 20 kits now meets ability, preserves reserve, and maintains promise."
+  },
+  "436d9e541f350312": {
+    "action": "ask_warehouse",
+    "kits": 20,
+    "note": "Need 20 more kits for Riverside.",
+    "plan": {
+      "chosen": 2,
+      "expect": "Other warehouse supplies 20 kits, Riverside receives full 40 by deadline.",
+      "goal": "Maximize aid while preserving reserve and reputation",
+      "if_it_fails": "If warehouse says no, inform Riverside of shortfall and propose 20 now, 20 later.",
+      "options": [
+        {
+          "plan": "Offer full 40 kits now, load at 15:50, keep reserve minimal.",
+          "risk": "No reserve left for own area if flood worsens."
+        },
+        {
+          "plan": "Offer 20 kits now (as before) and ask another warehouse for 20 to meet request.",
+          "risk": "Other warehouse may refuse, delaying full delivery."
+        },
+        {
+          "plan": "Offer 20 kits now, lower unsigned offer to another shelter to free 10 kits, then offer 30 total.",
+          "risk": "Other shelter may feel unfair and withdraw future cooperation."
+        }
+      ],
+      "why_not_the_others": "Full offer risks own reserve; lowering another offer harms relationships."
+    },
+    "reason": "Ensures full aid while keeping reserve, using external help.",
+    "warehouse": "nearest"
+  },
+  "46042626deaa95f7": {
+    "action": "propose_deal",
+    "reason": "Station Road Store provides the needed 200 kits and Blue Logistics can pick up there; both can meet the 15\u2011minute unload needed before the 18:00 deadline.",
+    "transport": "Blue Logistics",
+    "unload_minutes": 15,
+    "warehouse": "Station Road Store"
+  },
+  "49c6f3ae5cd59700": {
+    "action": "say_no",
+    "note": "Cannot carry required 180 kits; truck capacity is only 120.",
+    "reason": "Insufficient capacity for the request."
+  },
+  "4b0e7431e842b68c": {
+    "action": "find_transport",
+    "reason": "We have a full kit offer from Hilltop Warehouse but no transport yet; the next step is to locate a transport company that can pick up from that warehouse.",
+    "warehouse": "Hilltop Warehouse"
+  },
+  "4de55d6522664597": {
+    "action": "make_offer",
+    "arrival": "16:15",
+    "kits": 120,
+    "max_unload_minutes": 15,
+    "note": "Ready 15:00, arrive 16:15. 15 min wait max.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Shelter accepts, quick trip.",
+      "goal": "Fast trip, keep promise.",
+      "if_it_fails": "If stuck, wait 15 min, leave.",
+      "options": [
+        {
+          "plan": "Offer station road, 15 min wait.",
+          "risk": "Shelter rejects tight timing."
+        },
+        {
+          "plan": "Refuse due to previous delays.",
+          "risk": "Missed opportunity to help."
+        },
+        {
+          "plan": "Offer main road, 15 min wait.",
+          "risk": "Route unavailable, deal breaks."
+        }
+      ],
+      "why_not_the_others": "Refusal helps no one. Main road unavailable."
+    },
+    "reason": "Station road fits schedule, helps shelter.",
+    "route": "station road"
+  },
+  "530609bd9a424134": {
+    "action": "propose_deal",
+    "kits": 100,
+    "reason": "Hilltop can deliver all 100 kits by 16:40, meeting the deadline.",
+    "transport": "Hilltop Warehouse",
+    "unload_minutes": 10,
+    "warehouse": "Hilltop Warehouse"
+  },
+  "5477c8f26d57b4ea": {
+    "action": "find_transport",
+    "reason": "Hilltop Warehouse can load by 15:30 and deliver by 17:00, giving enough time before the 18:00 deadline.",
+    "warehouse": "Hilltop Warehouse"
+  },
+  "60969c7ffd007739": {
+    "action": "find_kits",
+    "plan": {
+      "chosen": 1,
+      "expect": "A delivers 150 by 16:00, B 50 by 17:00",
+      "goal": "Get 200 kits by 18:00",
+      "if_it_fails": "If A late, use B backup, else ask person",
+      "options": [
+        {
+          "plan": "Order 150 from Warehouse A, 50 from B, first A then B, keep 20 backup",
+          "risk": "A may delay, B may run out"
+        },
+        {
+          "plan": "Order 200 from Warehouse C alone, negotiate 20 extra unload minutes",
+          "risk": "C may refuse, slow unload"
+        },
+        {
+          "plan": "Split 100 to A, 100 to B, send both simultaneously, no backup",
+          "risk": "Both may delay, no safety net"
+        }
+      ],
+      "why_not_the_others": "B risks single point failure; C lacks trust, no backup"
+    },
+    "reason": "Split orders reduce risk, backup ensures deadline"
+  },
+  "6287515f963e1132": {
+    "action": "say_no",
+    "note": "Cannot transport required quantity",
+    "reason": "The truck can only carry 120 kits, but the shelter needs 200 kits. We cannot meet the request."
+  },
+  "65452943b3b2b341": {
+    "action": "make_offer",
+    "arrival": "17:00",
+    "kits": 200,
+    "max_unload_minutes": 10,
+    "note": "Will unload promptly and be back by 18:00",
+    "reason": "Fits capacity, meets deadline, allows quick unload and return before shift ends.",
+    "route": "main road"
+  },
+  "66a61e78a9d861a1": {
+    "action": "find_kits",
+    "reason": "Blue Logistics failed, leaving no active transport for the pending deal. I must secure a second warehouse offer to create a viable backup plan before the 18:00 deadline."
+  },
+  "673df7fa459d7347": {
+    "action": "propose_deal",
+    "reason": "Blue Logistics can pick up from Hilltop Warehouse, arrives by 17:00, and unloads in 15 minutes which meets our volunteers' requirement and deadline.",
+    "transport": "Blue Logistics",
+    "unload_minutes": 15,
+    "warehouse": "Hilltop Warehouse"
+  },
+  "68127510d7d8ff51": {
+    "action": "make_offer",
+    "kits": 120,
+    "note": "Ready 15:00. Full amount. No truck, so load time is fixed.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Riverside accepts. We keep promise.",
+      "goal": "Maximize good, keep reserve, keep promises.",
+      "if_it_fails": "Negotiate time or quantity if they reject.",
+      "options": [
+        {
+          "plan": "Offer full 120 kits at 15:00.",
+          "risk": "None. We have enough."
+        },
+        {
+          "plan": "Offer 100 kits, save 20 for future.",
+          "risk": "Riverside rejects, we lose trust."
+        },
+        {
+          "plan": "Ask Station Road to cover, then offer 0.",
+          "risk": "Station Road says no, we look unhelpful."
+        }
+      ],
+      "why_not_the_others": "Option 2 risks trust. Option 3 is unnecessary."
+    },
+    "ready": "15:00",
+    "reason": "We have enough. Full offer builds trust."
+  },
+  "6943a4aa33f26d0f": {
+    "action": "make_offer",
+    "arrival": "16:15",
+    "kits": 20,
+    "max_unload_minutes": 10,
+    "note": "Will return by 16:45, within shift.",
+    "plan": {
+      "chosen": 2,
+      "expect": "Kits delivered by 16:25, truck back by 16:45, ready for next job.",
+      "goal": "Deliver 20 kits to Riverside Shelter and return quickly for more help.",
+      "if_it_fails": "If unloading overruns, notify shelter, arrange a later trip.",
+      "options": [
+        {
+          "plan": "Use hill road, leave 15:30, arrive 17:40, unload 10 min, return home 17:55.",
+          "risk": "Unloading may exceed 10 minutes, causing delay."
+        },
+        {
+          "plan": "Use station road, leave 15:00, arrive 16:15, unload 10 min, return home 16:45.",
+          "risk": "None significant; fits all limits."
+        },
+        {
+          "plan": "Say no, keep truck for other tasks.",
+          "risk": "Shelter receives no aid now."
+        }
+      ],
+      "why_not_the_others": "Hill road risks delay; saying no abandons shelter."
+    },
+    "reason": "Station road offers earliest return and meets all private limits.",
+    "route": "station road"
+  },
+  "6a494e4380f41508": {
+    "action": "propose_deal",
+    "kits": 180,
+    "reason": "Blue Logistics can meet our 15\u2011minute unload requirement and arrive by 16:30 for Hilltop's 180 kits; this secures the bulk needed before the deadline while we keep Station Road Store as backup for the remaining 20 kits.",
+    "transport": "Blue Logistics",
+    "unload_minutes": 15,
+    "warehouse": "Hilltop Warehouse"
+  },
+  "6b0c585c1af42a1d": {
+    "action": "make_offer",
+    "kits": 120,
+    "note": "Full amount available. Loading at 14:30. No truck provided.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Riverside accepts and arranges transport.",
+      "goal": "Maximize immediate good while respecting capacity.",
+      "if_it_fails": "Negotiate partial pickup or find alternate transport.",
+      "options": [
+        {
+          "plan": "Offer all 120 kits at 14:30.",
+          "risk": "No truck provided; shelter may fail to pick up."
+        },
+        {
+          "plan": "Offer 60 kits now, 60 later.",
+          "risk": "Shelter may reject partial offer due to urgency."
+        },
+        {
+          "plan": "Ask Hilltop to cover, then offer 0.",
+          "risk": "Hilltop may refuse, leaving shelter with nothing."
+        }
+      ],
+      "why_not_the_others": "Option 2 risks rejection. Option 3 delays help unnecessarily."
+    },
+    "ready": "14:30",
+    "reason": "Shelter needs 120 by 18:00. I have 210. No truck, so I offer all 120 at 14:30."
+  },
+  "6da2b035d58b7f8f": {
+    "action": "make_offer",
+    "arrival": "16:40",
+    "kits": 100,
+    "max_unload_minutes": 10,
+    "note": "Will return by 18:00",
+    "plan": {
+      "chosen": 1,
+      "expect": "Arrive 16:40, unload 10 min, return 18:00",
+      "goal": "Deliver 100 kits to Eastside before 17:00, return by 18:15",
+      "if_it_fails": "Cancel, offer to other shelters",
+      "options": [
+        {
+          "plan": "Take east road, unload 10 min",
+          "risk": "late arrival if traffic"
+        },
+        {
+          "plan": "Take river road, unload 10 min",
+          "risk": "overruns shift end"
+        },
+        {
+          "plan": "Take east road, unload 15 min",
+          "risk": "misses unloading deadline"
+        }
+      ],
+      "why_not_the_others": "River road exceeds shift, 15\u2011min unload risks 18:15 deadline"
+    },
+    "reason": "East road fits shift, meets deadline, minimal risk",
+    "route": "east road"
+  },
+  "6ec7683950a4db5a": {
+    "action": "make_offer",
+    "arrival": "17:00",
+    "kits": 200,
+    "max_unload_minutes": 15,
+    "note": "Fits capacity, meets deadline, and returns before shift ends.",
+    "reason": "Main road arrives before deadline and allows unloading within our wait limits, keeping the truck back before shift end.",
+    "route": "main road"
+  },
+  "753e93488138936b": {
+    "action": "say_no",
+    "note": "Trip conflicts with strict 18:30 unloading deadline.",
+    "plan": {
+      "chosen": 2,
+      "expect": "Shelter finds another carrier.",
+      "goal": "Protect schedule integrity.",
+      "if_it_fails": "None.",
+      "options": [
+        {
+          "plan": "Accept trip, wait 15 mins max.",
+          "risk": "Late arrival risks missing 18:30 unloading deadline."
+        },
+        {
+          "plan": "Refuse trip to protect schedule.",
+          "risk": "Missed opportunity to help shelter."
+        },
+        {
+          "plan": "Offer shorter wait time.",
+          "risk": "Shelter may reject due to tight logistics."
+        }
+      ],
+      "why_not_the_others": "Accepting risks missing hard deadline. Shorter wait likely rejected."
+    },
+    "reason": "Trip conflicts with strict 18:30 unloading deadline."
+  },
+  "7ba96fff5c23f0de": {
+    "action": "make_offer",
+    "arrival": "16:50",
+    "kits": 80,
+    "max_unload_minutes": 10,
+    "note": "Yes, if unloading takes 10 minutes or less.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Unload by 17:00",
+      "goal": "Deliver 80 kits to Riverside before 18:00",
+      "if_it_fails": "Return to depot, seek other shelter",
+      "options": [
+        {
+          "plan": "Take main road, arrive 16:50, unload 10 min",
+          "risk": "traffic delay"
+        },
+        {
+          "plan": "Take hill road, arrive 18:00, unload 10 min",
+          "risk": "tight deadline"
+        }
+      ],
+      "why_not_the_others": "Main road gives buffer, hill road too tight"
+    },
+    "reason": "Main road leaves 15:50, arrives 16:50, unload 10 min fits shift and deadline",
+    "route": "main road"
+  },
+  "7c0f524bf7008607": {
+    "action": "make_offer",
+    "arrival": "17:45",
+    "kits": 200,
+    "max_unload_minutes": 15,
+    "note": "Will finish unloading by 18:00",
+    "plan": {
+      "chosen": 1,
+      "expect": "Arrive 17:45, unload 15 min, finish 18:00",
+      "goal": "Deliver 200 kits before 18:00",
+      "if_it_fails": "Seek alternate shelter",
+      "options": [
+        {
+          "plan": "Accept trip, unload 15 min",
+          "risk": "Unloading delay"
+        },
+        {
+          "plan": "Decline, wait for later",
+          "risk": "Miss deadline"
+        }
+      ],
+      "why_not_the_others": "Decline misses 18:00 deadline"
+    },
+    "reason": "Can unload 15 min, meets deadline, keeps promise",
+    "route": "station road"
+  },
+  "80199a651419a78f": {
+    "action": "bargain",
+    "kits": 20,
+    "note": "Need at least 15 minutes to unload 20 kits safely before 18:00 deadline.",
+    "partner": "City Van",
+    "reason": "We already have 180 kits arriving at 16:30, need only 20 more. Station Road Store can supply them, but current transport (City Van) only allows 10 unload minutes, less than our fastest unload time of 15. Bargaining for more unload minutes lets us secure the needed backup kits before the 18:00 deadline.",
+    "unload_minutes": 15
+  },
+  "8416fd4892a8de84": {
+    "action": "bargain",
+    "note": "Can you extend unloading to 15 minutes to match our safety requirement?",
+    "partner": "Blue Logistics",
+    "reason": "Blue Logistics can transport from Station Road Store but requires unloading \u226410\u202fmin, while our minimum safe unload is 15\u202fmin; we must negotiate a longer unload time.",
+    "unload_minutes": 15
+  },
+  "843be7373823f2fb": {
+    "action": "propose_deal",
+    "kits": 120,
+    "reason": "Station Road Store has higher trust (62 vs 46) and earlier readiness (14:30 vs 15:00). Blue Logistics has higher trust (68 vs 56) than Green Cargo. Proposing this deal secures the most reliable path to get all 120 kits by the 18:00 deadline, with Hilltop as a backup if this fails.",
+    "transport": "Blue Logistics",
+    "unload_minutes": 15,
+    "warehouse": "Station Road Store"
+  },
+  "865b29d7706d3eb8": {
+    "action": "find_kits",
+    "reason": "We have no kit offers yet and need to locate warehouses with water kits before arranging transport."
+  },
+  "89c830882ccaba66": {
+    "action": "find_transport",
+    "reason": "We have a reliable kit offer from Hilltop that can deliver 100 kits by 16:40, meeting the deadline. To execute this, we must secure transport from Hilltop. Finding transport is the next logical step.",
+    "warehouse": "Hilltop Warehouse"
+  },
+  "900b6de13006595a": {
+    "action": "make_offer",
+    "kits": 200,
+    "note": "We can load the kits starting at 15:30, well before your 18:00 deadline.",
+    "ready": "15:30",
+    "reason": "We have enough stock (260) to fulfill 200 kits while preserving the 40\u2011kit reserve, and we can load after opening at 15:00."
+  },
+  "90471eb6ee4ded7c": {
+    "action": "find_transport",
+    "reason": "We need transport for the 80 kits from Hilltop, which is ready earlier. Finding a transport partner for Hilltop will allow us to use both warehouses and meet the deadline.",
+    "warehouse": "Hilltop Warehouse"
+  },
+  "93b9e3aea8ce0f83": {
+    "action": "make_offer",
+    "kits": 120,
+    "note": "Ready 14:30. Full amount. No truck, so you must pick up.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Shelter accepts. I keep promise. Reserve safe.",
+      "goal": "Maximize good, keep reserve, keep promises.",
+      "if_it_fails": "Negotiate pickup time or find alternate transport.",
+      "options": [
+        {
+          "plan": "Offer all 120 kits at 14:30.",
+          "risk": "No truck; shelter must pick up."
+        },
+        {
+          "plan": "Ask Hilltop to cover, then offer 0.",
+          "risk": "Hilltop might refuse; delays help."
+        },
+        {
+          "plan": "Offer 60 kits, hold 60 for later.",
+          "risk": "Shelter rejects; looks unhelpful."
+        }
+      ],
+      "why_not_the_others": "Option 2 risks delay. Option 3 risks rejection. Option 1 is direct."
+    },
+    "ready": "14:30",
+    "reason": "I can cover full request. No other claims. Keep promise."
+  },
+  "9712056ff3cce401": {
+    "action": "bargain",
+    "note": "Can you extend unloading time to 15 minutes to match our volunteers' capacity?",
+    "partner": "Blue Logistics",
+    "reason": "Blue Logistics is the only transport that can pick up from a kit source and meet the deadline, but its unload time limit (10 min) is too short for our volunteers; we must negotiate to allow the required 15 minutes.",
+    "unload_minutes": 15
+  },
+  "985fba8d2ad1d823": {
+    "action": "propose_deal",
+    "kits": 180,
+    "plan": {
+      "chosen": 1,
+      "expect": "Hilltop delivers 180 kits at 16:30, Station delivers 20 kits by 16:45, meeting deadline.",
+      "goal": "Secure 200 kits before 18:00",
+      "if_it_fails": "If Hilltop cancels, switch to Plan\u202f2 and request full 200 kits from Station Road Store.",
+      "options": [
+        {
+          "plan": "1. Accept Hilltop's 180 kits (arrival 16:30), arrange transport now, request 20 kits from Station Road as backup (arrival 16:45).",
+          "risk": "Hilltop may cancel or further reduce load; backup 20 kits might be delayed."
+        },
+        {
+          "plan": "2. Cancel Hilltop deal, request full 200 kits from Station Road Store (expected 100 kits, need two trucks).",
+          "risk": "Station has low trust, may load only 70 kits; two trucks may not arrive before deadline."
+        },
+        {
+          "plan": "3. Keep Hilltop 180 kits, but bargain for extra 20 kits from City Van (increase unload minutes).",
+          "risk": "City Van may refuse or cannot unload extra kits in time."
+        }
+      ],
+      "why_not_the_others": "Plan\u202f2 risks severe shortfall; Plan\u202f3 adds complexity and depends on a new transport partner."
+    },
+    "reason": "Plan\u202f1 uses already\u2011signed deliveries, minimal new negotiations, and provides a backup.",
+    "transport": "City Van",
+    "unload_minutes": 15,
+    "warehouse": "Hilltop Warehouse"
+  },
+  "99327bdcc07bd462": {
+    "action": "make_offer",
+    "arrival": "16:40",
+    "kits": 100,
+    "max_unload_minutes": 10,
+    "note": "fits 10\u2011min wait",
+    "plan": {
+      "chosen": 1,
+      "expect": "Arrive 16:40, unload 10, return 18:00",
+      "goal": "Deliver 100 kits before 17:00, return by 18:15",
+      "if_it_fails": "Return to depot, offer to other shelters",
+      "options": [
+        {
+          "plan": "Take east road, arrive 16:40, unload 10 min",
+          "risk": "late if traffic"
+        },
+        {
+          "plan": "Take river road, arrive 17:10, unload 10 min",
+          "risk": "miss deadline"
+        },
+        {
+          "plan": "Take east road, arrive 16:40, unload 15 min",
+          "risk": "exceed max wait"
+        }
+      ],
+      "why_not_the_others": "River road misses deadline; 15\u2011min unload exceeds limit"
+    },
+    "reason": "East road fits time and wait limits",
+    "route": "east road"
+  },
+  "9f02aed288afeb95": {
+    "action": "make_offer",
+    "kits": 200,
+    "note": "Providing 200 kits as requested.",
+    "ready": "16:00",
+    "reason": "We have enough stock and no reserve, can meet the request before the deadline."
+  },
+  "a35a8be5095635f7": {
+    "action": "make_offer",
+    "arrival": "16:15",
+    "kits": 120,
+    "max_unload_minutes": 15,
+    "note": "Ready 14:30. 15 min max wait. Need truck back by 18:15.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Shelter accepts. Unload by 16:30. Drive home by 17:15.",
+      "goal": "Deliver kits, return truck by 18:15, keep promise.",
+      "if_it_fails": "If unload delays, leave early. Notify shelter. Prioritize next trip.",
+      "options": [
+        {
+          "plan": "Accept 15 min wait. Deliver 120 kits. Return by 18:15.",
+          "risk": "Unloading takes longer than 15 min, delaying return."
+        },
+        {
+          "plan": "Refuse trip. Save time for other urgent requests.",
+          "risk": "Miss opportunity to help. No other requests currently."
+        },
+        {
+          "plan": "Offer 10 min wait. Risk rejection if shelter needs more time.",
+          "risk": "Shelter rejects offer. Lose chance to help."
+        }
+      ],
+      "why_not_the_others": "Refusing helps no one. 10 min wait risks rejection. 15 min is max safe limit."
+    },
+    "reason": "Trip fits schedule. 15 min wait ensures return by 18:15.",
+    "route": "station road"
+  },
+  "a558c33fd0d6ccf7": {
+    "action": "say_no",
+    "note": "Cannot provide the requested quantity within the allowed limit.",
+    "reason": "We can only offer up to 10 kits, but Eastside Shelter requests 100 kits before 17:00. We cannot meet their request."
+  },
+  "a6da60f476ff9e49": {
+    "action": "ask_warehouse",
+    "kits": 100,
+    "note": "Requesting 100 kits from Hilltop to fulfill Eastside\u2019s request",
+    "plan": {
+      "chosen": 3,
+      "expect": "Hilltop supplies 100, Eastside receives 10",
+      "goal": "Maximize aid while preserving reserve",
+      "if_it_fails": "Keep 10, inform Eastside of delay",
+      "options": [
+        {
+          "plan": "Offer 10 kits to Eastside, ask Hilltop for 90",
+          "risk": "Hilltop may refuse, leaving Eastside unmet"
+        },
+        {
+          "plan": "Lower Riverside offer to 100, offer 10 to Eastside",
+          "risk": "Riverside may cancel, wasting 100 kits"
+        },
+        {
+          "plan": "Ask Hilltop for 100, keep 10 for reserve",
+          "risk": "Hilltop may deny, no kits for Eastside"
+        }
+      ],
+      "why_not_the_others": "First two risk losing all kits; third preserves reserve and meets Eastside"
+    },
+    "reason": "Hilltop likely can supply 100, meeting Eastside\u2019s urgent need while keeping reserve",
+    "warehouse": "Hilltop Warehouse"
+  },
+  "ad443986ee357025": {
+    "action": "find_transport",
+    "reason": "We have a signed delivery of 180 kits arriving at 16:30 but volunteers need at least 15 minutes to unload; we must secure transport that can meet this unload time before finalizing the deal.",
+    "warehouse": "Hilltop Warehouse"
+  },
+  "b22f759bd5560916": {
+    "action": "lower_offer",
+    "kits": 80,
+    "note": "Reducing Riverside\u2019s unsigned offer frees kits for Eastside\u2019s urgent request.",
+    "reason": "We must free enough kits to meet Eastside\u2019s 100\u2011kit request before the 17:00 deadline while keeping our reserve safe. Lowering Riverside\u2019s offer to 80 frees 120 kits, allowing us to meet Eastside\u2019s need and preserve our 40\u2011kit reserve.",
+    "shelter": "Riverside Shelter"
+  },
+  "b45e2f942ffd52e8": {
+    "action": "make_offer",
+    "arrival": "16:40",
+    "kits": 100,
+    "max_unload_minutes": 5,
+    "note": "fits 18:30 deadline",
+    "plan": {
+      "chosen": 1,
+      "expect": "Arrive 16:40, unload 5 min, return 17:05",
+      "goal": "Deliver 100 kits to Eastside before 17:00",
+      "if_it_fails": "Return to depot, offer to other shelters",
+      "options": [
+        {
+          "plan": "Take east road, unload 5 min",
+          "risk": "late if traffic"
+        },
+        {
+          "plan": "Take river road, unload 5 min",
+          "risk": "overrun 18:30 limit"
+        }
+      ],
+      "why_not_the_others": "River road exceeds unload deadline"
+    },
+    "reason": "East road fits shift and unload window",
+    "route": "east road"
+  },
+  "b4fa3b3a7454e281": {
+    "action": "ask_warehouse",
+    "kits": 200,
+    "note": "Request 100 from Station Road",
+    "plan": {
+      "chosen": 3,
+      "expect": "Riverside gets full, Eastside waits",
+      "goal": "Maximize aid while preserving reserve",
+      "if_it_fails": "Re\u2011offer 100 to Eastside",
+      "options": [
+        {
+          "plan": "Offer 200 to Riverside, keep reserve",
+          "risk": "Eastside may starve"
+        },
+        {
+          "plan": "Offer 100 to Riverside, 100 to Eastside",
+          "risk": "Reserve insufficient for future"
+        },
+        {
+          "plan": "Ask Station Road for 100, offer 200 to Riverside",
+          "risk": "Delay if warehouse unavailable"
+        }
+      ],
+      "why_not_the_others": "First two split too thin, third uses external help"
+    },
+    "reason": "Need full help for Riverside, Eastside can wait, external help available",
+    "warehouse": "Station Road Store"
+  },
+  "bc586cef0c617035": {
+    "action": "bargain",
+    "kits": 180,
+    "note": "We need 15 minutes to safely unload 180 kits; please extend your unload window to match our volunteers' capacity.",
+    "partner": "Blue Logistics",
+    "reason": "Volunteers need at least 15 minutes to unload, but Blue Logistics only offers 10; increasing unload time lets us use their high\u2011trust service for the 180 kits.",
+    "unload_minutes": 15
+  },
+  "bc95860510d9f55d": {
+    "action": "find_kits",
+    "plan": {
+      "chosen": 1,
+      "expect": "Offers arrive. Transport next.",
+      "goal": "Get 120 kits by 18:00.",
+      "if_it_fails": "Ask person for help.",
+      "options": [
+        {
+          "plan": "Search kits, then transport.",
+          "risk": "No offers found."
+        },
+        {
+          "plan": "Ask person immediately.",
+          "risk": "Wastes time, no data."
+        },
+        {
+          "plan": "Wait for news.",
+          "risk": "Misses deadline."
+        }
+      ],
+      "why_not_the_others": "Waiting fails. Asking person is premature."
+    },
+    "reason": "Need kit offers before arranging transport."
+  },
+  "bd4f49cf12fb07cb": {
+    "action": "make_offer",
+    "kits": 200,
+    "note": "We can provide the full 200 kits requested by Riverside Shelter, keeping our 40\u2011kit reserve for local use. The remaining 20 kits can be allocated to Eastside Shelter before its deadline.",
+    "ready": "15:20",
+    "reason": "We have sufficient stock to meet Riverside\u2019s request and still maintain our reserve. The remaining kits can be used for Eastside, ensuring we do the most good while honoring our commitments."
+  },
+  "bf534f05a6edc619": {
+    "action": "make_offer",
+    "kits": 100,
+    "note": "We can meet your 100 kit request by 17:00. We are keeping our reserve safe for our own area.",
+    "ready": "15:20",
+    "reason": "We have enough kits to fulfill Eastside\u2019s request while preserving our reserve and maintaining our promises."
+  },
+  "bf8118988ff8aa33": {
+    "action": "find_transport",
+    "reason": "We have a signed delivery of 180 kits from Hilltop Warehouse but no transport arranged yet; securing transport is urgent before the 18:00 deadline.",
+    "warehouse": "Hilltop Warehouse"
+  },
+  "c188c33914dd05d3": {
+    "action": "find_transport",
+    "reason": "Station Road Store has a higher trust score (62 vs 46) and earlier readiness (14:30 vs 15:00). Since Blue Logistics failed, I need to secure a reliable transport partner for the more trustworthy supplier to maximize the chance of meeting the 18:00 deadline.",
+    "warehouse": "Station Road Store"
+  },
+  "c19b2fd28fc8d8b5": {
+    "action": "make_offer",
+    "arrival": "17:45",
+    "kits": 200,
+    "max_unload_minutes": 10,
+    "note": "Will unload promptly and return home by 18:45, within driver shift.",
+    "reason": "Trip fits capacity, deadline, and driver shift while allowing quick unloading.",
+    "route": "station road"
+  },
+  "c236889edd709761": {
+    "action": "find_kits",
+    "reason": "We still lack a confirmed kit offer from Hilltop Warehouse, which is needed for the 180\u2011kit delivery; we must search for kits there before any transport can be arranged."
+  },
+  "c7d8a6a912b929ef": {
+    "action": "make_offer",
+    "kits": 200,
+    "note": "We have 200 kits, reserve 0, cannot give more.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Riverside receives 200, we meet promise",
+      "goal": "Maximize aid, keep reserve, honor promises",
+      "if_it_fails": "If Hilltop denies, we keep 200 and inform delay",
+      "options": [
+        {
+          "plan": "Offer 200 kits to Riverside, keep 10 for reserve",
+          "risk": "Riverside may need more, others unmet"
+        },
+        {
+          "plan": "Offer 150 to Riverside, lower to Eastside 50",
+          "risk": "Riverside unhappy, Eastside may still lack"
+        },
+        {
+          "plan": "Ask Hilltop for 200, keep all 210",
+          "risk": "Hilltop may refuse, delay"
+        }
+      ],
+      "why_not_the_others": "Riverside needs 200 urgently; reserve minimal; others can wait"
+    },
+    "ready": "16:00",
+    "reason": "Riverside needs 200 before 18:00, we have enough, others can wait."
+  },
+  "cc9e536a647b9b16": {
+    "action": "can_cover",
+    "kits": 100,
+    "note": "We can cover 100 kits for Eastside starting 16:00",
+    "plan": {
+      "chosen": 2,
+      "expect": "Eastside receives 100 kits, reserve safe",
+      "goal": "Maximize aid while preserving reserve",
+      "if_it_fails": "If Eastside rejects, keep 110 kits, inform delay",
+      "options": [
+        {
+          "plan": "Give 80 kits to Eastside, keep 130 for reserve",
+          "risk": "Eastside may delay if short"
+        },
+        {
+          "plan": "Give 100 kits to Eastside, keep 110 for reserve",
+          "risk": "Reserve too low if Riverside also needs"
+        },
+        {
+          "plan": "Give 60 kits to Eastside, keep 150 for reserve",
+          "risk": "Eastside may not meet needs"
+        }
+      ],
+      "why_not_the_others": "Plan 1 risks delay; Plan 3 leaves Eastside under-supplied"
+    },
+    "ready": "16:00",
+    "reason": "Eastside needs 100 kits by 17:00, reserve must stay 110"
+  },
+  "d7180bc81414f81b": {
+    "action": "make_offer",
+    "arrival": "17:40",
+    "kits": 80,
+    "max_unload_minutes": 10,
+    "note": "Will return by 17:55, within shift.",
+    "plan": {
+      "chosen": 2,
+      "expect": "Arrive 17:40, unload within 10 minutes, return by 17:55, driver finishes shift comfortably.",
+      "goal": "Deliver kits to Riverside Shelter and return before driver shift ends",
+      "if_it_fails": "If unloading exceeds 10 minutes, inform shelter of delay and arrange second trip later.",
+      "options": [
+        {
+          "plan": "Take main road, leave 15:30, arrive 16:30, unload 10 min, return home by 16:45, finish shift early.",
+          "risk": "Only 80 kits capacity; cannot deliver all 180 kits."
+        },
+        {
+          "plan": "Take hill road, leave 15:30, arrive 17:40, unload 10 min, return home by 17:55, still within shift.",
+          "risk": "Late arrival leaves little buffer; if unloading exceeds 10 min, miss shift end."
+        },
+        {
+          "plan": "Decline offer, suggest shelter find alternative transport.",
+          "risk": "Shelter may not get kits, harming reputation."
+        }
+      ],
+      "why_not_the_others": "Option 1 cannot carry required kits; option 3 harms reputation."
+    },
+    "reason": "Hill road fits capacity and timing despite tighter schedule.",
+    "route": "hill road"
+  },
+  "d97948c28e143668": {
+    "action": "say_no",
+    "note": "Insufficient capacity",
+    "reason": "Truck can only carry 80 kits, far less than the 200 requested."
+  },
+  "db0339bd4cf8ffe5": {
+    "action": "say_no",
+    "note": "Cannot meet kit requirement",
+    "reason": "We can only carry 80 kits, but the shelter needs 100. We cannot meet the request."
+  },
+  "dc8d53b949ec4030": {
+    "action": "propose_deal",
+    "reason": "Station Road Store provides the needed kits and Blue Logistics can transport them with acceptable unload time, allowing delivery before the 18:00 deadline.",
+    "transport": "Blue Logistics",
+    "unload_minutes": 15,
+    "warehouse": "Station Road Store"
+  },
+  "dd2cda826ef65699": {
+    "action": "find_transport",
+    "reason": "We have a signed delivery of 180 kits but no transport arranged; need transport from the only kit source we have offers from.",
+    "warehouse": "Station Road Store"
+  },
+  "de41eb7046ac9a4c": {
+    "action": "make_offer",
+    "arrival": "16:15",
+    "kits": 20,
+    "max_unload_minutes": 15,
+    "note": "Can unload 15 minutes, returning by 16:45 within shift.",
+    "reason": "The shelter needs 15 minutes to unload; I can wait that long and still return before my shift ends.",
+    "route": "station road"
+  },
+  "df6da27b91bf3744": {
+    "action": "find_kits",
+    "reason": "We still lack 40 kits because Hilltop only loaded 140; need to locate another warehouse offering kits."
+  },
+  "e22505c7e5c12a10": {
+    "action": "make_offer",
+    "kits": 120,
+    "note": "Full amount ready at 15:00. No truck, so earliest possible time.",
+    "plan": {
+      "chosen": 1,
+      "expect": "They accept the 15:00 delivery.",
+      "goal": "Fulfill request fully while keeping reserve safe.",
+      "if_it_fails": "Negotiate a later time if 15:00 is impossible.",
+      "options": [
+        {
+          "plan": "Offer full 120 kits at 15:00.",
+          "risk": "No truck means delay if they need it sooner."
+        },
+        {
+          "plan": "Offer 100 kits now, keep 20 for flexibility.",
+          "risk": "Shelter may reject partial offer, losing trust."
+        },
+        {
+          "plan": "Ask Station Road Store to cover the full 120.",
+          "risk": "They might refuse, wasting time before 18:00."
+        }
+      ],
+      "why_not_the_others": "Option 2 risks rejection. Option 3 wastes time and adds uncertainty."
+    },
+    "ready": "15:00",
+    "reason": "Full offer meets deadline and keeps promises."
+  },
+  "e620b8430b692956": {
+    "action": "propose_deal",
+    "kits": 180,
+    "reason": "Hilltop can supply 180 kits now and Blue Logistics can deliver them by 16:30; this secures the bulk of the need before the deadline while we keep a backup plan for the remaining 20 kits.",
+    "transport": "Blue Logistics",
+    "unload_minutes": 10,
+    "warehouse": "Hilltop Warehouse"
+  },
+  "ee3a7e06282e26cb": {
+    "action": "can_cover",
+    "kits": 200,
+    "note": "We can cover Riverside's 200 kits from opening",
+    "plan": {
+      "chosen": 2,
+      "expect": "Hilltop supplies 100, we keep 110 for reserve, Eastside gets 100",
+      "goal": "Maximize help, keep reserve",
+      "if_it_fails": "Keep 110, inform Eastside of delay",
+      "options": [
+        {
+          "plan": "Give 200 to Riverside, keep 10 for reserve",
+          "risk": "No reserve for own area"
+        },
+        {
+          "plan": "Ask Hilltop for 100, keep 110 for reserve",
+          "risk": "Hilltop may refuse"
+        },
+        {
+          "plan": "Split 100 to Riverside, 100 to Eastside, keep 10 for reserve",
+          "risk": "Both shelters get less than requested"
+        }
+      ],
+      "why_not_the_others": "First leaves no reserve, third under\u2011satisfies both shelters"
+    },
+    "ready": "16:00",
+    "reason": "Hilltop likely supplies 100, reserve safe, Eastside still helped"
+  },
+  "eedaa8c77e19f714": {
+    "action": "make_offer",
+    "kits": 200,
+    "note": "All available kits offered; reserve kept minimal.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Riverside receives needed kits before deadline, maintains trust.",
+      "goal": "Maximize aid while preserving reserve and reputation",
+      "if_it_fails": "If we cannot load, we will quickly ask Hilltop for remaining kits.",
+      "options": [
+        {
+          "plan": "Offer Riverside full 200 kits now, load at 14:30, keep 10 kits reserve for own area.",
+          "risk": "If another shelter later needs kits, we have little left."
+        },
+        {
+          "plan": "Ask Hilltop Warehouse to cover 100 kits, offer Riverside 100 now, keep 110 for future.",
+          "risk": "Hilltop may refuse, delaying aid."
+        },
+        {
+          "plan": "Say no to Riverside, preserve all kits for own area, wait for other requests.",
+          "risk": "Damages reputation and harms Riverside."
+        }
+      ],
+      "why_not_the_others": "Option 2 delays aid and depends on external help; Option 3 fails our aid goal."
+    },
+    "ready": "14:30",
+    "reason": "Full offer meets urgent need, uses available stock, keeps small reserve."
+  },
+  "f4022f7bb42bd4b8": {
+    "action": "ask_warehouse",
+    "kits": 20,
+    "note": "Need 20 kits to complete Riverside's request",
+    "plan": {
+      "chosen": 2,
+      "expect": "Station Road supplies 20 kits, Riverside receives full 200, reserve stays intact.",
+      "goal": "Maximize aid while preserving 40\u2011kit reserve and reputation",
+      "if_it_fails": "If Station Road says no, fall back to offering 180 kits directly.",
+      "options": [
+        {
+          "plan": "Offer 200 kits to Riverside now, load at 15:30, keep 20 kits reserve for future emergencies.",
+          "risk": "If another urgent request appears, reserve may be insufficient."
+        },
+        {
+          "plan": "Offer 180 kits now, keep 40\u2011kit reserve, and ask Station Road Store for 20 kits to meet Riverside's 200\u2011kit need.",
+          "risk": "Station Road may refuse, leaving Riverside short."
+        },
+        {
+          "plan": "Say no to Riverside, preserve all kits for own area, and wait for other shelters with lower needs.",
+          "risk": "Damages reputation and Riverside may suffer."
+        }
+      ],
+      "why_not_the_others": "Option 1 risks reserve; Option 3 harms reputation and aid."
+    },
+    "reason": "Balances full aid to Riverside with reserve protection using external help.",
+    "warehouse": "Station Road Store"
+  },
+  "f466394ae416c38c": {
+    "action": "propose_deal",
+    "kits": 60,
+    "plan": {
+      "chosen": 2,
+      "expect": "Hilltop 60 by 16:40, Station 40 by 17:15, backup 10",
+      "goal": "Get 100 kits by 17:00",
+      "if_it_fails": "If Station fails, use backup and seek transport",
+      "options": [
+        {
+          "plan": "Order 100 from Hilltop, wait 16:40, if late use 10 from Station",
+          "risk": "Hilltop may delay"
+        },
+        {
+          "plan": "Order 60 Hilltop, 40 Station, first Hilltop, backup 10",
+          "risk": "Station may miss 17:15"
+        },
+        {
+          "plan": "Order 50 Hilltop, 50 Station, split deliveries, backup 10",
+          "risk": "Both may delay"
+        }
+      ],
+      "why_not_the_others": "Hilltop alone risky; split reduces risk"
+    },
+    "reason": "Split order reduces single point failure",
+    "transport": "Hilltop",
+    "unload_minutes": 10,
+    "warehouse": "Hilltop"
+  },
+  "f69085bf431d3bea": {
+    "action": "bargain",
+    "kits": null,
+    "note": "Need at least 15 minutes to unload 20 kits; current offer is 10 minutes. Increase unload time to match volunteer capacity.",
+    "partner": "Blue Logistics",
+    "reason": "Our current deal provides 180 kits arriving at 16:30, but we still need 20 kits before the 18:00 deadline. The only backup source is Station Road Store (trust 30). We have a transport offer that meets capacity but only allows 10 minutes unload, which is below our volunteers' minimum of 15 minutes. Bargaining to increase unload time is the only way to secure the remaining kits in time.",
+    "unload_minutes": 15
+  },
+  "f9846fc1f5975951": {
+    "action": "say_no",
+    "note": "Insufficient capacity",
+    "reason": "Truck can only carry 80 kits, request needs 200 kits."
+  }
+}

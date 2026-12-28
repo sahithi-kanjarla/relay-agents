@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'><rect width='26' height='26' rx='8' fill='%2315191a'/><path d='M7 15.5c2-4 4-4 6-1.5s4 2.500 6-1.500' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+  <div id="old" role="alert" hidden>
+    <h2>Please restart Relay</h2>
+    <p>Relay was updated, but an older one is still running. Go to the window where you started it, press Ctrl+C, and run this again:</p>
+    <code>python -m relay serve</code>
+    <p>Then reload this page.</p>
+  </div>
+  <header>
+    <h1><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="#15191a"/><path d="M7 15.500c2-4 4-4 6-1.500s4 2.500 6-1.500" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round"/></svg>Relay</h1>
+    <nav aria-label="Pages">
+      <button data-page="run">Run</button><button data-page="attacks">Attacks</button><button data-page="agents">Agents</button><button data-page="past">Past runs</button>
+    </nav>
+    <div id="controls" hidden>
+      <button id="changed">Something changed?</button><button id="pause">Pause</button><button id="speed">Go faster</button><button id="stop" class="red">Stop everyone</button><button id="again">New request</button>
+    </div>
+  </header>
+
+  <form id="tell" hidden>
+    <label for="news">Tell the agents what happened</label>
+    <input id="news" maxlength="300" placeholder="Blue Logistics truck has broken down"><button>Send</button>
+  </form>
+
+  <section id="home" hidden>
+    <form id="request">
+      <h2>What does the shelter need?</h2>
+      <textarea id="text" rows="2" maxlength="300" aria-label="Your request"></textarea>
+      <div id="understood" aria-live="polite"></div>
+      <button class="big">Start the agents</button>
+      <label class="live"><input type="checkbox" id="live"> Use live AI</label>
+    </form>
+    <div id="examples"><h2>Or watch an example</h2></div>
+  </section>
+
+  <main hidden>
+    <div id="now"><h2 id="title"></h2><span id="clock"></span></div>
+    <div id="stage"><svg id="lines" aria-hidden="true"></svg><div id="nodes"></div><div id="moving"></div><p id="say" aria-live="polite" hidden></p></div>
+  </main>
+  <aside id="thinking" aria-label="The working agent" hidden></aside>
+
+  <section id="page" hidden></section>
+  <div id="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

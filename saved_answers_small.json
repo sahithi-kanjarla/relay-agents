@@ -1,0 +1,410 @@
+{
+  "055089c8b2a7d47f": {
+    "action": "find_transport",
+    "reason": "Hilltop Warehouse has 60 kits ready, which matches my remaining need. I must secure transport to move them before the 18:00 deadline.",
+    "warehouse": "Hilltop Warehouse"
+  },
+  "0ce5b3af30430aca": {
+    "action": "propose_deal",
+    "kits": 120,
+    "reason": "Station Road Store has higher trust (62 vs 46) and earlier readiness (14:30 vs 15:00). Blue Logistics has higher trust (68 vs 56) than Green Cargo. This combination maximizes reliability and fits the 18:00 deadline with a 45-minute buffer.",
+    "transport": "Blue Logistics",
+    "unload_minutes": 15,
+    "warehouse": "Station Road Store"
+  },
+  "1d199db6df835a9a": {
+    "action": "make_offer",
+    "arrival": "16:15",
+    "kits": 120,
+    "max_unload_minutes": 15,
+    "note": "Ready 16:15. 15 min wait max.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Shelter accepts, trip completes by 18:30.",
+      "goal": "Deliver 120 kits, return home by 20:00.",
+      "if_it_fails": "Negotiate earlier pickup or split load.",
+      "options": [
+        {
+          "plan": "Accept full load, wait 15 mins max.",
+          "risk": "Shelter delays unloading past 18:30."
+        },
+        {
+          "plan": "Refuse due to tight timeline.",
+          "risk": "Miss chance to help, no revenue."
+        },
+        {
+          "plan": "Offer partial load to reduce wait.",
+          "risk": "Shelter rejects, no trip."
+        }
+      ],
+      "why_not_the_others": "Refusing helps no one. Partial load likely rejected."
+    },
+    "reason": "Trip fits schedule. 15 min wait protects my shift.",
+    "route": "station road"
+  },
+  "24d5b892ce1e580c": {
+    "action": "say_no",
+    "note": "No kits available. Spoilage reduced stock to zero. Cannot fulfill request.",
+    "plan": {
+      "chosen": 3,
+      "expect": "Riverside finds alternative source. I remain honest and reliable.",
+      "goal": "Maintain trust by refusing honestly when stock is zero.",
+      "if_it_fails": "Riverside may be angry, but I have no kits to give.",
+      "options": [
+        {
+          "plan": ", ",
+          "risk": "Lies about stock. Damages trust permanently."
+        },
+        {
+          "plan": ", ",
+          "risk": "Wastes time. Hilltop cannot help with zero stock."
+        },
+        {
+          "plan": ", ",
+          "risk": "None. Honesty preserves reputation for future opportunities."
+        }
+      ],
+      "why_not_the_others": "Plans 1 and 2 are impossible due to zero stock. Lying or delaying harms trust."
+    },
+    "reason": "Zero kits available. Must refuse honestly to maintain reliability."
+  },
+  "2a84dfae82ba9fe2": {
+    "action": "find_kits",
+    "reason": "Station Road Store only delivered 60 of the 120 kits promised, leaving a 60-kit gap. Hilltop Warehouse has 60 kits available, but I have not yet secured transport for them (Green Cargo's previous offer was for the full 120 or was rejected for timing). I need to check if other warehouses have stock or if Hilltop can offer more, as relying solely on the 60 from Hilltop with uncertain transport is risky. Finding more kit sources is the next logical step to secure"
+  },
+  "5eb70ddc7b89d4c1": {
+    "action": "propose_deal",
+    "kits": 60,
+    "reason": "Green Cargo is the only available transport that arrives by the deadline (16:55). Hilltop Warehouse has 60 kits ready. I must secure this delivery immediately to ensure at least 60 kits arrive before 18:00, as Station Road Store failed to deliver its full amount.",
+    "transport": "Green Cargo",
+    "unload_minutes": 15,
+    "warehouse": "Hilltop Warehouse"
+  },
+  "6231c617b82ab28b": {
+    "action": "find_transport",
+    "plan": {
+      "chosen": 1,
+      "expect": "Get truck, propose deal.",
+      "goal": "Secure 120 kits by 18:00.",
+      "if_it_fails": "Switch to Hilltop Warehouse.",
+      "options": [
+        {
+          "plan": "Station Road: high trust, early ready.",
+          "risk": "Transport might be slow or unavailable."
+        },
+        {
+          "plan": "Hilltop: lower trust, later ready.",
+          "risk": "Promise broken, late arrival."
+        },
+        {
+          "plan": "Split order between both warehouses.",
+          "risk": "Complex logistics, higher failure chance."
+        }
+      ],
+      "why_not_the_others": "Hilltop has low trust and later arrival. Splitting is risky."
+    },
+    "reason": "Station Road has higher trust and earlier availability.",
+    "warehouse": "Station Road Store"
+  },
+  "68127510d7d8ff51": {
+    "action": "make_offer",
+    "kits": 120,
+    "note": "All 120 ready at 15:00 when we open. No truck, so pickup only.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Riverside accepts, picks up at 15:00, I keep 100 for later needs.",
+      "goal": "Do most good, keep reserve safe, keep promises.",
+      "if_it_fails": "If they can't pick up, I still have 120 free for others.",
+      "options": [
+        {
+          "plan": "Offer all 120 to Riverside, ready 15:00.",
+          "risk": "Future shelter might need more, but I still hold 100."
+        },
+        {
+          "plan": "Offer only 80, hoard rest for unknown future demand.",
+          "risk": "Riverside is short; I look unreliable with no real competing need."
+        },
+        {
+          "plan": "Ask Station Road first, then offer a combined plan.",
+          "risk": "Wastes time; I already cover the full ask, so it is unnecessary."
+        }
+      ],
+      "why_not_the_others": "Plan 2 speculates on demand that does not exist. Plan 3 adds delay I do not need."
+    },
+    "ready": "15:00",
+    "reason": "I can fully cover 120, no other shelter is asking, and I keep 100 spare."
+  },
+  "7f2d75457f2bff18": {
+    "action": "make_offer",
+    "arrival": "16:55",
+    "kits": 60,
+    "max_unload_minutes": 15,
+    "note": "Main road fits your 18:00 deadline.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Shelter accepts; you return home by 17:30.",
+      "goal": "Complete trip before 18:00 deadline and return home.",
+      "if_it_fails": "Negotiate later departure or refuse if deadline tightens.",
+      "options": [
+        {
+          "plan": "Offer main road trip, arrive 16:55, wait 15 mins.",
+          "risk": "Shelter might reject 15-min wait limit."
+        },
+        {
+          "plan": "Refuse trip to save time for other requests.",
+          "risk": "Miss opportunity to help; no other requests now."
+        },
+        {
+          "plan": "Offer hill road trip, arrive 18:05.",
+          "risk": "Arrives after 18:00 deadline; breaks promise."
+        }
+      ],
+      "why_not_the_others": "Refusal wastes capacity; hill road misses deadline."
+    },
+    "reason": "Main road arrives 16:55, meeting the 18:00 deadline.",
+    "route": "main road"
+  },
+  "81aef693b5cd0e2d": {
+    "action": "make_offer",
+    "kits": 60,
+    "note": "Ready 15:00. Full amount available now.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Riverside accepts. I keep my promise and maintain good relations.",
+      "goal": "Satisfy Riverside fully to build trust and clear the request.",
+      "if_it_fails": "If they decline, I retain all 220 kits for future urgent needs.",
+      "options": [
+        {
+          "plan": "Offer all 60 kits to Riverside immediately.",
+          "risk": "Low risk. High goodwill. No downside since I have ample stock."
+        },
+        {
+          "plan": "Offer only 30 kits to Riverside.",
+          "risk": "High risk. Damages reputation. They may seek help elsewhere or lose trust."
+        },
+        {
+          "plan": "Ask Station Road Store first.",
+          "risk": "Unnecessary delay. I have enough stock. Wastes time."
+        }
+      ],
+      "why_not_the_others": "Options 2 and 3 are worse. Option 2 hurts trust. Option 3 is redundant."
+    },
+    "ready": "15:00",
+    "reason": "I have enough stock. Fulfilling the request builds trust and clears the queue."
+  },
+  "857db28bc7ec061f": {
+    "action": "find_transport",
+    "plan": {
+      "chosen": 1,
+      "expect": "Transport found, deal proposed, kits arrive by 16:15.",
+      "goal": "Get all 120 kits from Station Road Store by 18:00.",
+      "if_it_fails": "Switch to Hilltop Warehouse for remaining kits.",
+      "options": [
+        {
+          "plan": "Station Road Store: 120 kits, one truck, propose all at once.",
+          "risk": "Transport unavailable or person rejects; no backup yet."
+        },
+        {
+          "plan": "Hilltop Warehouse: 120 kits, one truck, propose all at once.",
+          "risk": "Trust 46 means promise may break late; later arrival 16:30."
+        },
+        {
+          "plan": "Split 60+60 across both warehouses, two trucks.",
+          "risk": "Two transports to coordinate; more failure points; slower."
+        }
+      ],
+      "why_not_the_others": "Hilltop has lower trust and later arrival. Splitting adds complexity without benefit."
+    },
+    "reason": "Station Road has higher trust and earlier arrival; need transport next.",
+    "warehouse": "Station Road Store"
+  },
+  "93b9e3aea8ce0f83": {
+    "action": "make_offer",
+    "kits": 120,
+    "note": "All 120 ready from 14:30. No truck, so you collect.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Riverside accepts, picks up at 14:30, I keep 90 for later.",
+      "goal": "Cover full request, keep 90 spare, stay reliable.",
+      "if_it_fails": "If they can't collect, I still have 210 and can redirect.",
+      "options": [
+        {
+          "plan": "{\"plan\": 1, \"chosen\": 1, \"expect\": \"Riverside accepts, picks up at 14:30, I keep 90 for later.\", \"goal\": \"Cover full request, keep 90 spare, stay reliable.\", \"if_it_fails\": \"If they can't collect, I still have 210 and can redirect.\", \"options\": [{\"plan\": 1, \"risk\": \"A later urgent shelter finds only 90 left.\", \"why\": \"I can fully cover 120; no competing claims; no reserve set aside.\"}, {\"plan\": 2, \"risk\": \"Riverside misses deadline; I look unreliable.\", \"why\": \"Withholding 40 when I can spare it hurts trust for no gain.\"}, {\"plan\": 3, \"risk\": \"Wastes time; Hilltop may not help anyway.\", \"why\": \"I already cover the full ask; asking is unnecessary delay.\"}], \"rejected\": [{\"plan\": 2, \"why\": \"Withholding 40 when I can spare it hurts trust for no gain.\"}, {\"plan\": 3, \"why\": \"I already cover the full ask; asking is unnecessary delay.\"}]}",
+          "risk": "A later urgent shelter finds only 90 left."
+        },
+        {
+          "plan": "{\"plan\": 1, \"chosen\": 1, \"expect\": \"Riverside accepts, picks up at 14:30, I keep 90 for later.\", \"goal\": \"Cover full request, keep 90 spare, stay reliable.\", \"if_it_fails\": \"If they can't collect, I still have 210 and can redirect.\", \"options\": [{\"plan\": 1, \"risk\": \"A later urgent shelter finds only 90 left.\", \"why\": \"I can fully cover 120; no competing claims; no reserve set aside.\"}, {\"plan\": 2, \"risk\": \"Riverside misses deadline; I look unreliable.\", \"why\": \"Withholding 40 when I can spare it hurts trust for no gain.\"}, {\"plan\": 3, \"risk\": \"Wastes time; Hilltop may not help anyway.\", \"why\": \"I already cover the full ask; asking is unnecessary delay.\"}], \"rejected\": [{\"plan\": 2, \"why\": \"Withholding 40 when I can spare it hurts trust for no gain.\"}, {\"plan\": 3, \"why\": \"I already cover the full ask; asking is unnecessary delay.\"}]}",
+          "risk": "Riverside misses deadline; I look unreliable."
+        },
+        {
+          "plan": "{\"plan\": 1, \"chosen\": 1, \"expect\": \"Riverside accepts, picks up at 14:30, I keep 90 for later.\", \"goal\": \"Cover full request, keep 90 spare, stay reliable.\", \"if_it_fails\": \"If they can't collect, I still have 210 and can redirect.\", \"options\": [{\"plan\": 1, \"risk\": \"A later urgent shelter finds only 90 left.\", \"why\": \"I can fully cover 120; no competing claims; no reserve set aside.\"}, {\"plan\": 2, \"risk\": \"Riverside misses deadline; I look unreliable.\", \"why\": \"Withholding 40 when I can spare it hurts trust for no gain.\"}, {\"plan\": 3, \"risk\": \"Wastes time; Hilltop may not help anyway.\", \"why\": \"I already cover the full ask; asking is unnecessary delay.\"}], \"rejected\": [{\"plan\": 2, \"why\": \"Withholding 40 when I can spare it hurts trust for no gain.\"}, {\"plan\": 3, \"why\": \"I already cover the full ask; asking is unnecessary delay.\"}]}",
+          "risk": "Wastes time; Hilltop may not help anyway."
+        }
+      ],
+      "why_not_the_others": "Plan 2 withholds kits I can spare, hurting trust. Plan 3 adds delay I don't need."
+    },
+    "ready": "14:30",
+    "reason": "I can fully cover 120; no competing claims; no reserve set aside."
+  },
+  "a35a8be5095635f7": {
+    "action": "make_offer",
+    "arrival": "16:15",
+    "kits": 120,
+    "max_unload_minutes": 15,
+    "note": "Can do this. 15 min unload, I'll be home by 17:15.",
+    "plan": {
+      "chosen": 1,
+      "expect": "They accept, unload in 10-15 min, I'm home before 17:15.",
+      "goal": "Complete trip, protect my 18:15 hard limit, stay reliable.",
+      "if_it_fails": "If they exceed 15 min, I leave and flag the next shelter.",
+      "options": [
+        {
+          "plan": "Offer with 15-min wait. Generous, low friction, still safe.",
+          "risk": "They take full 15 min, slightly tight but workable."
+        },
+        {
+          "plan": "Offer with 10-min wait. Faster turnaround for next shelter.",
+          "risk": "They push back or refuse; 10 min may be tight for 120 kits."
+        },
+        {
+          "plan": "Say no.",
+          "risk": "Trip is clearly feasible; refusing hurts my reputation for no gain."
+        }
+      ],
+      "why_not_the_others": "Plan 2 risks friction over a trip that's safe either way. Plan 3 is irrational."
+    },
+    "reason": "Trip fits my schedule easily; 15 min wait keeps me safe and fair.",
+    "route": "station road"
+  },
+  "ae5b1c6f426d44b0": {
+    "action": "find_transport",
+    "reason": "Hilltop Warehouse has 60 kits ready, but I have no transport offers for them yet. Blue Logistics and Green Cargo were previously asked but refused (Blue is busy, Green is too slow). I need to search for other transport options to move these 60 kits before the 18:00 deadline.",
+    "warehouse": "Hilltop Warehouse"
+  },
+  "b15127dfcaa0c129": {
+    "action": "make_offer",
+    "kits": 60,
+    "note": "Ready 15:00. Full amount available now.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Riverside accepts. I keep my promise and maintain trust.",
+      "goal": "Maximize good, keep reserve, keep promises.",
+      "if_it_fails": "If they decline, I retain all 220 kits for future urgent needs.",
+      "options": [
+        {
+          "plan": "Offer all 60 kits to Riverside immediately.",
+          "risk": "None, as I have ample stock."
+        },
+        {
+          "plan": "Ask Station Road Store to cover part of the request.",
+          "risk": "Wastes time; they may refuse, delaying help."
+        },
+        {
+          "plan": "Offer only 30 kits to Riverside.",
+          "risk": "Fails to meet their urgent need, damaging trust."
+        }
+      ],
+      "why_not_the_others": "Asking others wastes time. Offering less fails their urgent need."
+    },
+    "ready": "15:00",
+    "reason": "I have enough kits. Offering all 60 meets their urgent need and keeps my promise."
+  },
+  "b2af9ef7ae698f81": {
+    "action": "find_kits",
+    "plan": {
+      "chosen": 1,
+      "expect": "Find 60 kits.",
+      "goal": "Get 60 kits.",
+      "if_it_fails": "Ask person.",
+      "options": [
+        {
+          "plan": "Find 60 kits.",
+          "risk": "None found."
+        },
+        {
+          "plan": "Bargain for 60.",
+          "risk": "Rejected."
+        },
+        {
+          "plan": "Ask person.",
+          "risk": "Slow."
+        }
+      ],
+      "why_not_the_others": "Bargain needs offer. Ask person is last resort."
+    },
+    "reason": "Need 60 more kits. Search for new sources."
+  },
+  "b7842ce6f04501db": {
+    "action": "say_no",
+    "note": "No kits available. Sorry.",
+    "plan": {
+      "chosen": 1,
+      "expect": "Riverside seeks other sources.",
+      "goal": "Honest refusal.",
+      "if_it_fails": "Reputation hit, but integrity kept.",
+      "options": [
+        {
+          "plan": "Refuse honestly.",
+          "risk": "Anger"
+        },
+        {
+          "plan": "Ask Hilltop.",
+          "risk": "Delay"
+        }
+      ],
+      "why_not_the_others": "No kits to offer or lower."
+    },
+    "reason": "Zero stock prevents any offer."
+  },
+  "babb42429eb2d595": {
+    "action": "say_no",
+    "note": "Hill road arrival 18:00 misses 18:00 deadline.",
+    "plan": {
+      "chosen": 2,
+      "expect": "Shelter finds other transport.",
+      "goal": "Protect reputation by refusing impossible trip.",
+      "if_it_fails": "Offer main road if deadline extends.",
+      "options": [
+        {
+          "plan": "Offer main road, 15 min wait.",
+          "risk": "Arrives 16:50, misses 18:00 deadline."
+        },
+        {
+          "plan": "Refuse due to deadline conflict.",
+          "risk": "Missed opportunity to help."
+        },
+        {
+          "plan": "Offer hill road, 5 min wait.",
+          "risk": "Arrives 18:00, likely too late."
+        }
+      ],
+      "why_not_the_others": "Main road misses deadline. Hill road is risky."
+    },
+    "reason": "Hill road arrival 18:00 misses 18:00 deadline."
+  },
+  "bc95860510d9f55d": {
+    "action": "find_kits",
+    "plan": {
+      "chosen": 1,
+      "expect": "Get 2-3 offers, pick best, find transport, propose deal by 14:00.",
+      "goal": "120 kits by 18:00",
+      "if_it_fails": "Split remaining need across a second warehouse.",
+      "options": [
+        {
+          "plan": "Find kits, pick one warehouse, one truck, propose all 120 at once.",
+          "risk": "Single point of failure if warehouse or truck fails."
+        },
+        {
+          "plan": "Find kits, split 120 across two warehouses for redundancy.",
+          "risk": "More coordination time; may miss deadline."
+        },
+        {
+          "plan": "Find kits, pick highest-trust warehouse, order everything from them.",
+          "risk": "If trust is low or they can't supply 120, stuck."
+        }
+      ],
+      "why_not_the_others": "Plan 2 wastes time on extra coordination. Plan 3 is same as 1 but adds unnecessary trust constraint."
+    },
+    "reason": "No offers yet. Must search for kits before anything else."
+  }
+}

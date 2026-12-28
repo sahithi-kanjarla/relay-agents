@@ -5,6 +5,7 @@
 | When | Used for |
 | --- | --- |
 | Planning | Explaining the three problem statements, suggesting ideas, writing the plan |
+| Research | ChatGPT, used by me for research |
 | Milestone 1 | Writing the identity code, demo, tests and README |
 | Milestone 2 | Writing the agent loop, discovery, bargaining, deal rules and tests |
 | Milestone 3 | Writing delivery, surprises, handover slips, trust, reviews and tests |

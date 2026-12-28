@@ -35,10 +35,10 @@ export function pastHtml(runs) {
 }
 
 export const ATTACKS = {
-  impersonation: ["Fake identity", "A bad agent says it is Hilltop Warehouse."],
-  "fake-reviews": ["Fake reviews", "A bad agent makes friends up, and they all praise it."],
-  "bad-work": ["Bad work", "A bad agent promises 200 kits, but loads 120 and lies."],
+  impersonation: ["Fake identity", "A bad agent says it is Hilltop Warehouse.", "Relay checks the signature on every message."],
+  "fake-reviews": ["Fake reviews", "A bad agent makes friends up, and they all praise it.", "Relay counts a review only after a real delivery."],
+  "bad-work": ["Bad work", "A bad agent promises 200 kits, but loads 120 and lies.", "Relay compares its signed promise with what was loaded."],
 };
 
 export const attacksHtml = (waiting) => `<h2>Try to cheat them</h2><p class="why">QuickStock Depot is the bad agent. Each attack really runs against the same safety checks, on its own copy of the town.${waiting ? " Your run is waiting for you. Starting an attack ends it." : ""}</p>
-  <div class="three">${Object.entries(ATTACKS).map(([name, [title, text]]) => `<button data-attack="${name}"><b>${title}</b><span>${text}</span><em>Run this attack</em></button>`).join("")}</div>`;
+  <div class="three">${Object.entries(ATTACKS).map(([name, [title, text, defence]]) => `<button data-attack="${name}"><img class="icon" src="icons/fake.svg" alt=""><b>${title}</b><span>${text}</span><span>${defence}</span><em>Run this attack</em></button>`).join("")}</div>`;

@@ -101,7 +101,9 @@ export function showCaption(text, { beside = "", part = "", bad = false } = {}) 
   // Stay above the trucks, and inside the stage.
   const floor = side && $("#nodes .truck") ? h * TRUCK_ROW - 86 : h;
   const inside = (value, most) => Math.max(4, Math.min(value, most - 4));
-  box.style.left = `${inside(left, w - wide)}px`;
+  // Words above a truck stay between the shelters and the warehouses, if there is room.
+  const gap = !side && beside && w * 0.76 - 170 > wide ? w * 0.12 + 82 : 0;
+  box.style.left = `${gap ? Math.max(gap, Math.min(left, w - gap - wide)) : inside(left, w - wide)}px`;
   box.style.top = `${inside(top, floor - high)}px`;
 }
 

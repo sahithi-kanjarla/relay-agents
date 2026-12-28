@@ -35,10 +35,15 @@ nav button.on, .tabs button.on { color: var(--ink); font-weight: 600; box-shadow
 #tell label { font-weight: 600; white-space: nowrap; }
 
 /* The first page */
-#home { grid-row: 3; grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; width: min(1080px, 100%); margin: auto; padding: 24px 32px; overflow: auto; max-height: 100%; }
-#home h2 { font-size: 24px; }
-#request { display: grid; gap: 14px; align-content: start; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
-#text { font-size: 18px; padding: 12px 14px; }
+#home { grid-row: 3; grid-column: 1; background: #fff; border-right: 1px solid var(--line); padding: 20px 22px; overflow: hidden auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; }
+body.home { grid-template-columns: 390px minmax(0, 1fr); }
+.drawer #home { z-index: 5; width: 390px; box-shadow: 12px 0 34px #0b2b2026; }
+main { grid-column: 1; } .home main { grid-column: 2; } .home .node { cursor: default; }
+#logo { display: flex; align-items: center; gap: 9px; border: 0; padding: 0; background: none; font-weight: 600; }
+#inputs { justify-self: start; }
+#home h2 { font-size: 19px; }
+#request { display: grid; gap: 10px; align-content: start; }
+#text { font-size: 16px; }
 #understood { min-height: 62px; color: var(--mid); }
 .need { display: flex; align-items: center; gap: 8px; margin-top: 6px; white-space: nowrap; }
 .need b { color: var(--ink); }
@@ -47,20 +52,19 @@ nav button.on, .tabs button.on { color: var(--ink); font-weight: 600; box-shadow
 #understood > p + p { margin-top: 6px; }
 .live { display: flex; align-items: center; gap: 8px; color: var(--mid); }
 .live input { width: 17px; height: 17px; accent-color: var(--green); }
-#examples { display: grid; gap: 10px; align-content: start; padding-top: 26px; }
-#examples h2 { margin-bottom: 4px; }
-#examples button { text-align: left; padding: 11px 16px; display: grid; }
-#examples b { font-weight: 600; font-size: 17px; } #examples span { font-weight: 400; color: var(--mid); font-size: 15px; }
+#examples { display: grid; gap: 7px; align-content: start; }
+#examples button { text-align: left; padding: 6px 13px; display: grid; }
+#examples b { font-weight: 600; font-size: 15.5px; } #examples span { font-weight: 400; color: var(--mid); font-size: 14px; }
 
 /* Middle: the agents */
 main { grid-row: 3; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 0 12px 8px; min-height: 0; }
-#now { display: grid; grid-template-columns: 76px 1fr 76px; align-items: center; padding: 8px 4px; min-height: 54px; }
-#title { grid-column: 2; font-size: 21px; line-height: 1.25; text-align: center; }
+#now { display: grid; grid-template-columns: 84px 1fr 84px; align-items: center; padding: 8px 4px; min-height: 54px; }
+#title { grid-column: 2; grid-row: 1; font-size: 21px; line-height: 1.25; text-align: center; }
 #say { --c: var(--ink); position: absolute; z-index: 4; width: max-content; max-width: 262px; padding: 10px 14px 11px; border-radius: 12px; border: 1px solid var(--edge); border-left: 5px solid var(--c); background: #fff; box-shadow: 0 6px 20px #0b2b201c; font-size: 18px; font-weight: 500; line-height: 1.32; }
 #say b { display: block; font-size: 15px; font-weight: 600; color: color-mix(in srgb, var(--c) 78%, #000); }
 #say.look { --c: var(--look); } #say.plan { --c: var(--plan); } #say.act { --c: var(--act); } #say.check { --c: var(--check); } #say.failed { --c: var(--failed); }
 #say.notice { border-left: 1px solid var(--edge); max-width: 340px; text-align: center; }
-#clock { white-space: nowrap; justify-self: end; padding: 4px 9px; border-radius: 8px; background: #fff; border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+#clock { grid-column: 3; white-space: nowrap; justify-self: end; padding: 4px 9px; border-radius: 8px; background: #fff; border: 1px solid var(--line); font-variant-numeric: tabular-nums; }
 #clock:empty { display: none; }
 #stage { position: relative; min-height: 0; }
 #lines, #moving { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -175,7 +179,7 @@ details p, details ol { margin-top: 8px; font-size: 15px; }
 .scores li { display: grid; grid-template-columns: 1fr 90px 104px; gap: 4px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
 .scores div b { display: block; font-weight: 500; line-height: 1.3; } .scores small { color: var(--mid); } .scores span { text-align: right; } .scores p { grid-column: 1 / -1; color: var(--mid); font-size: 15px; }
 .runs { display: grid; gap: 8px; margin-top: 14px !important; } .runs button { display: grid; grid-template-columns: 1.3fr 1.2fr auto; gap: 18px; align-items: center; text-align: left; min-height: 52px; font-weight: 400; } .runs b { font-weight: 500; } .runs small { color: var(--mid); font-size: 14px; }
-.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px !important; } .three button { display: grid; gap: 8px; text-align: left; padding: 22px; align-content: start; } .three b { font-size: 20px; } .three span { font-weight: 400; color: var(--mid); } .three em { font-style: normal; color: var(--bad); margin-top: 8px; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px !important; } .three button { display: grid; gap: 8px; text-align: left; padding: 22px; align-content: start; } .three .icon { width: 64px; height: 64px; } .three b { font-size: 20px; } .three span { font-weight: 400; color: var(--mid); } .three em { font-style: normal; color: var(--bad); margin-top: 8px; }
 .chart { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 13px 16px 8px; }
 .key { display: flex; gap: 16px; font-size: 13.5px; color: var(--mid); }
 .key .line::before { height: 2px; vertical-align: 4px; background: #9aa7a3; }
@@ -198,22 +202,28 @@ details p, details ol { margin-top: 8px; font-size: 15px; }
 #detail p { margin-top: 5px; } #detail h3 { font-size: 16px; } #detail li { margin-top: 4px; }
 #detail h3[class] { border-left: 5px solid var(--c); padding-left: 9px; }
 
+/* The first visit */
+#tour { position: absolute; z-index: 5; left: 50%; top: 34%; transform: translate(-50%, -50%); width: min(330px, 92%); padding: 18px 20px; border-radius: 16px; background: #fff; border: 1px solid var(--edge); box-shadow: 0 14px 44px #0b2b2030; display: grid; gap: 7px; }
+#tour h3 { font-size: 19px; } #tour small { color: var(--mid); } #tour div { display: flex; justify-content: space-between; margin-top: 7px; } #tour .big { width: auto; min-height: 38px; }
+body:not(.home) #tour { display: none; }
+.home #home.pointed, .home nav.pointed { outline: 3px solid var(--green); outline-offset: -3px; } .home .pointed .disc { box-shadow: 0 0 0 4px var(--green); }
+
 #toast { position: fixed; left: 50%; bottom: 30px; transform: translateX(-50%); background: var(--ink); color: #fff; border-radius: 12px; padding: 10px 18px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 6; }
 #toast.on { opacity: 1; }
 
 @media (max-height: 700px) {
-  #home { padding: 14px 32px; } #request { padding: 20px 22px; gap: 11px; } #examples { padding-top: 14px; gap: 8px; } #examples button { padding: 8px 16px; }
+  #home { padding: 12px 20px; gap: 14px; } #request { gap: 8px; } #examples { gap: 6px; } #examples button { padding: 4px 13px; }
   #now { min-height: 46px; padding: 5px 4px; } .disc { width: 80px; height: 80px; } .truck .disc { width: 70px; height: 70px; } #thinking { padding: 16px 20px; gap: 13px; }
 }
 /* Narrow windows: the panel goes under the agents, and nothing is covered. */
 @media (max-width: 1080px) {
   html, body { height: auto; min-height: 100%; overflow: auto; }
-  body { display: block; } header { flex-wrap: wrap; gap: 4px 18px; padding: 8px 16px; } nav button { min-height: 44px; } #controls { margin: 0; flex-wrap: wrap; padding-bottom: 6px; }
+  body { display: block; } .drawer #home { width: auto; } #home { border: 0; } header { flex-wrap: wrap; gap: 4px 18px; padding: 8px 16px; } nav button { min-height: 44px; } #controls { margin: 0; flex-wrap: wrap; padding-bottom: 6px; }
   main { height: min(560px, 74vh); } #thinking { border: 0; border-top: 1px solid var(--line); min-height: 300px; }
   .split { grid-template-columns: 1fr; } .chart { overflow-x: auto; }
 }
 @media (max-width: 720px) {
-  header h1 { width: 100%; } nav button { padding: 0 9px; } #home, .story, .three, .under, .runs button { grid-template-columns: 1fr; gap: 14px; } #home, #page { padding: 16px; } #tell { flex-wrap: wrap; }
+  header h1 { width: 100%; } nav button { padding: 0 9px; } .story, .three, .under, .runs button { grid-template-columns: 1fr; gap: 14px; } #home, #page { padding: 16px; } #tell { flex-wrap: wrap; }
   .node { width: 96px; } .node b { font-size: 13px; white-space: normal; } .node small { font-size: 13px; } .disc { width: 62px; height: 62px; } .truck .disc { width: 56px; height: 56px; } #say { font-size: 15px; max-width: 200px; } .message { font-size: 14px; }
   #now { grid-template-columns: 1fr; } #title { grid-column: 1; } #clock { justify-self: center; } .key { flex-wrap: wrap; } .trust button { grid-template-columns: 120px 1fr 66px; }
 }

@@ -6,6 +6,7 @@ import { blockHtml, chartHtml, drawChart, endHtml, loopsHtml, summaryHtml, trust
 import { ATTACKS, agentsHtml, attacksHtml, pastHtml } from "./pages.js";
 import { questionHtml, thinkingHtml } from "./panel.js";
 import { TRAVEL, placeAgents, showCaption, showStage } from "./stage.js";
+import { endTour, startTour } from "./tour.js";
 import { capital, friendlyTimes, list, safe, say, short } from "./words.js";
 
 const $ = (selector) => document.querySelector(selector);
@@ -29,6 +30,7 @@ let at = -1; // the beat on screen
 let part = null; // the part of the loop that is lit
 let moving = false; // the message of this beat is on its way
 let panelShown = ""; // what the right side holds, so it changes only when it must
+let drawer = false; // the inputs are open on top of a run, which waits
 let mode = "ready"; // ready, run, attack or end
 let page = "run"; // run, attacks, agents or past
 let view = "summary"; // what the end of a run shows
@@ -67,7 +69,7 @@ function toast(text) {
 const wait = (ms) => new Promise((done) => { setTimeout(done, ms); });
 
 // Looking at another page also holds the run, so nothing is missed.
-const held = () => paused || job?.everyone_stopped || (mode === "run" && page !== "run");
+const held = () => paused || job?.everyone_stopped || drawer || (mode === "run" && page !== "run");
 
 // Stay on a beat for a while. Pausing or stopping holds it there.
 async function stay(ms, mine) {
@@ -130,19 +132,27 @@ function start(name) {
   moving = false;
   panelShown = "";
   paused = false;
+  drawer = false;
   pinned = "";
-  if (name !== "ready") {
-    layout();
-    placeAgents(job.agents);
-  } else layout();
+  layout();
+  placeAgents(job.agents);
+  if (name === "ready") draw();
+  else endTour();
 }
 
 // Show only what the current page needs.
 function layout() {
   const playing = (mode === "run" && page === "run") || (mode === "attack" && page === "attacks");
-  $("#home").hidden = page !== "run" || mode !== "ready";
-  $("main").hidden = $("#thinking").hidden = !playing;
-  $("#page").hidden = playing || !$("#home").hidden;
+  const ready = mode === "ready" && page === "run";
+  const running = mode === "run" && page === "run";
+  drawer &&= running;
+  $("#home").hidden = !ready && !drawer;
+  $("#close").hidden = !drawer;
+  $("#inputs").hidden = !running;
+  $("main").hidden = !playing && !ready;
+  $("#thinking").hidden = !playing;
+  $("#page").hidden = playing || ready;
+  document.body.className = ready ? "home" : drawer ? "drawer" : "";
   $("#controls").hidden = page !== "run" || !["run", "end"].includes(mode);
   for (const id of ["changed", "pause", "speed", "stop"]) $(`#${id}`).hidden = mode !== "run" || (saved && ["changed", "stop"].includes(id));
   $("#tell").hidden = true;
@@ -159,7 +169,7 @@ async function open(name) {
     town = await ask("agents");
     $("#page").innerHTML = agentsHtml(town, town.agents[2].name);
   } else if (mode === "end") showEnd();
-  else if (mode === "attack") await showReady();
+  else if (mode === "attack" || mode === "ready") await showReady();
   else if (mode === "run") draw();
   $("#page").scrollTop = 0;
 }
@@ -168,6 +178,12 @@ async function open(name) {
 
 function draw(fresh = false) {
   if ($("main").hidden) return;
+  if (mode === "ready") {
+    showStage(null, job, {});
+    $("#title").textContent = "Every shelter, warehouse and truck company here is an AI agent";
+    $("#clock").textContent = "";
+    return;
+  }
   const beat = beats[at];
   const live = mode === "run" && !saved && at === beats.length - 1 && !job.question;
   const thinking = live ? job.thinking : [];
@@ -311,6 +327,10 @@ async function begin() {
 }
 
 async function send(order) {
+  if (mode !== "ready") { // a new request ends the run on screen
+    show += 1;
+    await ask("reset", {});
+  }
   await ask("start", { ...order, live: $("#live").checked, follow: true });
   await watch((await ask("state")).job, false);
 }
@@ -338,7 +358,17 @@ async function showReady() {
 
 // What people press
 
+const openInputs = (yes) => { drawer = yes; layout(); };
+
 const presses = {
+  logo: async () => {
+    if (mode !== "run" || saved) return showReady();
+    page = "run"; // a run is going on, so it waits under the inputs
+    openInputs(true);
+    draw();
+  },
+  inputs: () => openInputs(true),
+  close: () => openInputs(false),
   again: showReady,
   pause: () => { paused = !paused; draw(); },
   speed: () => { quick = quick === 1 ? 2.5 : 1; $("#speed").textContent = quick === 1 ? "Go faster" : "Go slower"; },
@@ -440,5 +470,8 @@ telling(async () => {
   if (state.job.request && !["ready", "finished"].includes(state.job.phase)) {
     await watch(state.job, false);
     at = beats.length - 2;
-  } else await showReady();
+  } else {
+    await showReady();
+    startTour();
+  }
 });

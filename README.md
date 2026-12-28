@@ -53,7 +53,10 @@ python -m pip install -r requirements.txt
 python -m relay serve
 ```
 
-Open http://127.0.0.1:8000 and click an example:
+Open http://127.0.0.1:8000. The first time, a short tour shows you around. Then click an
+example:
+
+![The home page: your request on the left, the agents on the right](docs/home.png)
 
 | Example | What happens |
 | --- | --- |
@@ -63,7 +66,8 @@ Open http://127.0.0.1:8000 and click an example:
 | **Two shelters at once** | Two shelters want the same kits. The warehouses ask each other for help |
 
 You can also type your own request, or press **Something changed?** during a run and type a
-surprise, such as "Blue Logistics truck has broken down".
+surprise, such as "Blue Logistics truck has broken down". **Inputs** opens the request and
+examples again, and the run waits while they are open.
 
 At the end you see a short summary, how each score changed, and every agent's loop.
 
@@ -183,6 +187,7 @@ The best places to start are `relay/agents/loop.py` (the loop), `relay/agents/ha
 | `dashboard/chart.js` | Draws the timeline and the trust bars |
 | `dashboard/words.js` | Short names, friendly times and safe text |
 | `dashboard/icons/` | The small 3D pictures for a shelter, a warehouse, a truck and the bad agent |
+| `dashboard/tour.js` | The four-step tour on a first visit |
 | `dashboard/app.js` | Plays the beats, and connects the buttons to the server |
 | `relay/__main__.py` | The commands above |
 | `attacks/quickstock.py` | The bad agent |

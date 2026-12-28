@@ -18,7 +18,7 @@
     <p>Then reload this page.</p>
   </div>
   <header>
-    <h1><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="#15191a"/><path d="M7 15.500c2-4 4-4 6-1.500s4 2.500 6-1.500" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round"/></svg>Relay</h1>
+    <h1><button id="logo" title="Back to the home page"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="8" fill="#15191a"/><path d="M7 15.500c2-4 4-4 6-1.500s4 2.500 6-1.500" stroke="#fff" stroke-width="2.400" fill="none" stroke-linecap="round"/></svg>Relay</button></h1>
     <nav aria-label="Pages">
       <button data-page="run">Run</button><button data-page="attacks">Attacks</button><button data-page="agents">Agents</button><button data-page="past">Past runs</button>
     </nav>
@@ -33,6 +33,7 @@
   </form>
 
   <section id="home" hidden>
+    <button id="close" hidden>Back to the run</button>
     <form id="request">
       <h2>What does the shelter need?</h2>
       <textarea id="text" rows="2" maxlength="300" aria-label="Your request"></textarea>
@@ -44,8 +45,8 @@
   </section>
 
   <main hidden>
-    <div id="now"><h2 id="title"></h2><span id="clock"></span></div>
-    <div id="stage"><svg id="lines" aria-hidden="true"></svg><div id="nodes"></div><div id="moving"></div><p id="say" aria-live="polite" hidden></p></div>
+    <div id="now"><button id="inputs" hidden>Inputs</button><h2 id="title"></h2><span id="clock"></span></div>
+    <div id="stage"><svg id="lines" aria-hidden="true"></svg><div id="nodes"></div><div id="moving"></div><p id="say" aria-live="polite" hidden></p><div id="tour" role="dialog" aria-label="Short tour" hidden></div></div>
   </main>
   <aside id="thinking" aria-label="The working agent" hidden></aside>
 

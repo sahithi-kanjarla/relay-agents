@@ -38,7 +38,10 @@ nav button.on, .tabs button.on { color: var(--ink); font-weight: 600; box-shadow
 #home { grid-row: 3; grid-column: 1; background: #fff; border-right: 1px solid var(--line); padding: 20px 22px; overflow: hidden auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-content: start; }
 body.home { grid-template-columns: 390px minmax(0, 1fr); }
 .drawer #home { z-index: 5; width: 390px; box-shadow: 12px 0 34px #0b2b2026; }
-main { grid-column: 1; } .home main { grid-column: 2; } .home .node { cursor: default; }
+main { grid-column: 1; } .home main { grid-column: 2; } body.folded { grid-template-columns: minmax(0, 1fr); } .folded main { grid-column: 1; }
+#home { position: relative; } #close { position: absolute; top: 6px; right: 14px; min-height: 30px; padding: 0 6px; }
+#close svg, #inputs svg { display: block; } #inputs { display: flex; align-items: center; gap: 4px; padding: 0 8px 0 12px; }
+#say { pointer-events: none; } .home #say { z-index: 6; }
 #logo { display: flex; align-items: center; gap: 9px; border: 0; padding: 0; background: none; font-weight: 600; }
 #inputs { justify-self: start; }
 #home h2 { font-size: 19px; }
@@ -58,7 +61,7 @@ main { grid-column: 1; } .home main { grid-column: 2; } .home .node { cursor: de
 
 /* Middle: the agents */
 main { grid-row: 3; display: grid; grid-template-rows: auto minmax(0, 1fr); padding: 0 12px 8px; min-height: 0; }
-#now { display: grid; grid-template-columns: 84px 1fr 84px; align-items: center; padding: 8px 4px; min-height: 54px; }
+#now { display: grid; grid-template-columns: 96px 1fr 96px; align-items: center; padding: 8px 4px; min-height: 54px; }
 #title { grid-column: 2; grid-row: 1; font-size: 21px; line-height: 1.25; text-align: center; }
 #say { --c: var(--ink); position: absolute; z-index: 4; width: max-content; max-width: 262px; padding: 10px 14px 11px; border-radius: 12px; border: 1px solid var(--edge); border-left: 5px solid var(--c); background: #fff; box-shadow: 0 6px 20px #0b2b201c; font-size: 18px; font-weight: 500; line-height: 1.32; }
 #say b { display: block; font-size: 15px; font-weight: 600; color: color-mix(in srgb, var(--c) 78%, #000); }

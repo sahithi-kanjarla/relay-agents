@@ -7,7 +7,7 @@ import { ATTACKS, agentsHtml, attacksHtml, pastHtml } from "./pages.js";
 import { questionHtml, thinkingHtml } from "./panel.js";
 import { TRAVEL, placeAgents, showCaption, showStage } from "./stage.js";
 import { endTour, startTour } from "./tour.js";
-import { capital, friendlyTimes, list, safe, say, short } from "./words.js";
+import { ABOUT, capital, friendlyTimes, list, safe, say, short } from "./words.js";
 
 const $ = (selector) => document.querySelector(selector);
 const all = (selector) => [...document.querySelectorAll(selector)];
@@ -31,6 +31,8 @@ let part = null; // the part of the loop that is lit
 let moving = false; // the message of this beat is on its way
 let panelShown = ""; // what the right side holds, so it changes only when it must
 let drawer = false; // the inputs are open on top of a run, which waits
+let folded = false; // the inputs are closed on the home page
+let chosen = ""; // the agent whose description stays on the home page
 let mode = "ready"; // ready, run, attack or end
 let page = "run"; // run, attacks, agents or past
 let view = "summary"; // what the end of a run shows
@@ -146,13 +148,12 @@ function layout() {
   const ready = mode === "ready" && page === "run";
   const running = mode === "run" && page === "run";
   drawer &&= running;
-  $("#home").hidden = !ready && !drawer;
-  $("#close").hidden = !drawer;
-  $("#inputs").hidden = !running;
+  $("#home").hidden = !(ready && !folded) && !drawer;
+  $("#inputs").hidden = !running && !(ready && folded);
   $("main").hidden = !playing && !ready;
   $("#thinking").hidden = !playing;
   $("#page").hidden = playing || ready;
-  document.body.className = ready ? "home" : drawer ? "drawer" : "";
+  document.body.className = ready ? (folded ? "home folded" : "home") : drawer ? "drawer" : "";
   $("#controls").hidden = page !== "run" || !["run", "end"].includes(mode);
   for (const id of ["changed", "pause", "speed", "stop"]) $(`#${id}`).hidden = mode !== "run" || (saved && ["changed", "stop"].includes(id));
   $("#tell").hidden = true;
@@ -182,6 +183,7 @@ function draw(fresh = false) {
     showStage(null, job, {});
     $("#title").textContent = "Every shelter, warehouse and truck company here is an AI agent";
     $("#clock").textContent = "";
+    describe(chosen);
     return;
   }
   const beat = beats[at];
@@ -201,6 +203,12 @@ function draw(fresh = false) {
   $("#pause").textContent = paused ? "Continue" : "Pause";
   $("#stop").textContent = job.everyone_stopped ? "Let them continue" : "Stop everyone";
   if (mode === "run") drawThinking(thinking);
+}
+
+// On the home page, what an agent does, in a few words beside it.
+function describe(name) {
+  const agent = job.agents.find((one) => one.name === name);
+  showCaption(agent ? ABOUT[agent.kind] : "", { beside: name, title: name });
 }
 
 function sentence(beat, thinking) {
@@ -346,6 +354,8 @@ async function watch(next, old) {
 async function showReady() {
   show += 1;
   saved = false;
+  folded = false;
+  chosen = "";
   let state = await ask("state");
   if (state.job.phase !== "ready") {
     await ask("reset", {});
@@ -358,7 +368,12 @@ async function showReady() {
 
 // What people press
 
-const openInputs = (yes) => { drawer = yes; layout(); };
+function openInputs(yes) {
+  if (mode === "ready") folded = !yes;
+  else drawer = yes;
+  layout();
+  if (mode === "ready") draw(); // the agents have more or less room now
+}
 
 const presses = {
   logo: async () => {
@@ -395,7 +410,10 @@ const choices = {
   trust: (name) => { $("#detail").innerHTML = trustHtml(job, name); },
   attack: runAttack,
   run: async (id) => { show += 1; await watch(await ask(`history/${id}`), true); at = beats.length - 1; show += 1; showEnd(); },
-  agent: (name) => { if (mode === "run") { pinned = pinned === name ? "" : name; draw(); } },
+  agent: (name) => {
+    if (mode === "ready") { chosen = chosen === name ? "" : name; describe(chosen); }
+    if (mode === "run") { pinned = pinned === name ? "" : name; draw(); }
+  },
   follow: () => { pinned = ""; draw(); },
   halt: async (name) => {
     const agent = job.agents.find((one) => one.name === name);
@@ -415,6 +433,14 @@ document.addEventListener("click", async (event) => {
     for (const [name, value] of Object.entries(target.dataset)) if (choices[name]) return choices[name](value);
   });
 });
+
+// Pointing at an agent on the home page, or reaching it with the Tab key, describes it.
+for (const [name, on] of [["mouseover", true], ["focusin", true], ["mouseout", false], ["focusout", false]]) {
+  $("#nodes").addEventListener(name, ({ target }) => {
+    const agent = target.closest(".node")?.dataset.agent;
+    if (mode === "ready" && agent) describe(on ? agent : chosen);
+  });
+}
 
 document.addEventListener("submit", async (event) => {
   event.preventDefault();

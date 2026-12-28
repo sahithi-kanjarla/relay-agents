@@ -84,12 +84,12 @@ export function showStage(beat, job, { active = [], part = null, pinned = "", qu
 }
 
 // What the working agent is doing, written beside it. With no agent it sits in the middle.
-export function showCaption(text, { beside = "", part = "", bad = false } = {}) {
+export function showCaption(text, { beside = "", part = "", bad = false, title = "" } = {}) {
   const box = $("#say");
   box.hidden = !text;
   if (!text) return;
-  const heading = beside && part ? `<b>${bad && part === "check" ? "Check failed" : part[0].toUpperCase() + part.slice(1)}</b>` : "";
-  box.className = heading ? (bad ? "failed" : part) : "notice";
+  const heading = title ? `<b>${safe(title)}</b>` : beside && part ? `<b>${bad && part === "check" ? "Check failed" : part[0].toUpperCase() + part.slice(1)}</b>` : "";
+  box.className = heading ? (bad ? "failed" : part || "about") : "notice";
   box.innerHTML = heading + safe(text);
   const { clientWidth: w, clientHeight: h } = $("#stage");
   const [x, y] = beside ? at(beside) : [w / 2, h * 0.4];

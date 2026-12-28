@@ -41,4 +41,10 @@ const PLAIN = {
 // Once in a while the AI writes a plan as code or leaves it empty. The page says so.
 export const written = (text) => (String(text ?? "").trim().length < 6 || text.includes("{") ? "" : text.replace(/^\d\. /, ""));
 export const ROLES = { shelter: "Shelter", warehouse: "Warehouse", truck: "Truck company" };
+// What each kind of agent does, for someone who has not seen a run yet.
+export const ABOUT = {
+  shelter: "Needs water kits before a deadline. It finds a warehouse and a truck, compares their offers and makes a new plan if one fails.",
+  warehouse: "Has water kits. It decides how many to offer and when they are ready, but keeps some for its own area.",
+  truck: "Brings the kits. It picks a road, checks that it can arrive in time, and says no if it can't.",
+};
 export const plain = (text) => String(text ?? "").replace(/\b(no transport|prior to|transport|utili[sz]e|maximize|minimize|procure|redundancy|sufficient|hoard|ensure)\b/gi, (word) => PLAIN[word.toLowerCase()]);

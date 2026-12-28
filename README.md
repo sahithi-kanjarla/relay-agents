@@ -65,6 +65,8 @@ example:
 | **No warehouse has a good record** | The shelter must take a risk, and recover if it goes wrong |
 | **Two shelters at once** | Two shelters want the same kits. The warehouses ask each other for help |
 
+Point at any agent on the home page to see what it does.
+
 You can also type your own request, or press **Something changed?** during a run and type a
 surprise, such as "Blue Logistics truck has broken down". **Inputs** opens the request and
 examples again, and the run waits while they are open.
